@@ -1,0 +1,11 @@
+{
+  "name": "triggerFetchAll",
+  "version": "1.0.0",
+  "description": "串联数据采集流程，实现一键启动全量抓取",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "author": "",
+  "license": "ISC"
+}

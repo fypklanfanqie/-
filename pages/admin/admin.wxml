@@ -1,0 +1,151 @@
+<!-- pages/admin/admin.wxml - 数据管理页面 -->
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-title">数据管理</text>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 数据库状态 -->
+  <view class="section">
+    <view class="section-title">数据库状态</view>
+    <view class="status-card" wx:if="{{dbStatus}}">
+      <view class="status-item">
+        <text class="label">总记录数</text>
+        <text class="value highlight">{{dbStatus.total}}</text>
+      </view>
+      <view class="status-divider"></view>
+      <view class="status-row">
+        <view class="status-item" wx:for="{{dbStatus.byProvince}}" wx:key="province">
+          <text class="label">{{item[0]}}</text>
+          <text class="value">{{item[1]}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="status-card" wx:else>
+      <text class="loading-text">加载中...</text>
+    </view>
+    <button class="btn-refresh" bindtap="checkDatabaseStatus" disabled="{{loading}}">
+      {{loading ? '刷新中...' : '刷新状态'}}
+    </button>
+  </view>
+
+  <!-- 数据文件列表 -->
+  <view class="section">
+    <view class="section-title">数据文件</view>
+    <view class="file-list">
+      <view 
+        class="file-item {{selectedFile === item.name ? 'selected' : ''}}" 
+        wx:for="{{dataFiles}}" 
+        wx:key="name"
+        bindtap="onSelectFile"
+        data-file="{{item}}"
+      >
+        <view class="file-info">
+          <text class="file-name">{{item.name}}</text>
+          <text class="file-count">{{item.count}} 条</text>
+        </view>
+        <view class="file-check" wx:if="{{selectedFile === item.name}}">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="section">
+    <view class="section-title">数据导入</view>
+    
+    <!-- 批量操作（推荐） -->
+    <view class="action-group">
+      <text class="action-group-title">批量操作（推荐）</text>
+      <button 
+        class="btn-primary btn-batch" 
+        bindtap="batchImportAll" 
+        disabled="{{importing}}"
+      >
+        {{importing ? importProgress : '一键导入全部文件'}}
+      </button>
+      
+      <button 
+        class="btn-secondary" 
+        bindtap="uploadToCloudStorage" 
+        disabled="{{importing}}"
+      >
+        批量上传文件到云存储（可多选）
+      </button>
+    </view>
+
+    <!-- 单文件操作 -->
+    <view class="action-group">
+      <text class="action-group-title">单文件操作</text>
+      <button 
+        class="btn-outline" 
+        bindtap="importFromCloudStorage" 
+        disabled="{{importing || !selectedFile}}"
+      >
+        导入选中文件: {{selectedFile || '请先选择'}}
+      </button>
+      
+      <button 
+        class="btn-test" 
+        bindtap="testQuery" 
+        disabled="{{importing}}"
+      >
+        测试查询
+      </button>
+    </view>
+  </view>
+
+  <!-- 导入结果 -->
+  <view class="section" wx:if="{{importResult}}">
+    <view class="section-title">导入结果</view>
+    <view class="result-card">
+      <view class="result-item" wx:if="{{importResult.totalFiles}}">
+        <text class="label">完成文件</text>
+        <text class="value">{{importResult.completedFiles}}/{{importResult.totalFiles}}</text>
+      </view>
+      <view class="result-item" wx:if="{{importResult.total}}">
+        <text class="label">总记录</text>
+        <text class="value">{{importResult.total}}</text>
+      </view>
+      <view class="result-item success">
+        <text class="label">成功</text>
+        <text class="value">{{importResult.success}}</text>
+      </view>
+      <view class="result-item" wx:if="{{importResult.updated}}">
+        <text class="label">更新</text>
+        <text class="value">{{importResult.updated}}</text>
+      </view>
+      <view class="result-item error" wx:if="{{importResult.failed > 0}}">
+        <text class="label">失败</text>
+        <text class="value">{{importResult.failed}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 危险操作 -->
+  <view class="section danger-section">
+    <view class="section-title">危险操作</view>
+    <button class="btn-danger" bindtap="clearDatabase" disabled="{{importing}}">
+      清空数据库
+    </button>
+  </view>
+
+  <!-- 操作日志 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">操作日志</text>
+      <text class="clear-btn" bindtap="clearLogs">清空</text>
+    </view>
+    <scroll-view class="log-container" scroll-y>
+      <view class="log-item" wx:for="{{logs}}" wx:key="index">
+        <text class="log-text">{{item}}</text>
+      </view>
+      <view class="log-empty" wx:if="{{logs.length === 0}}">
+        <text>暂无日志</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,637 @@
+/* pages/admin/admin.wxss - 数据管理页面样式 */
+
+.container {
+  padding: 20rpx;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* 导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.nav-back {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  font-size: 36rpx;
+  color: #333;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.nav-right {
+  width: 60rpx;
+}
+
+/* 区块 */
+.section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.clear-btn {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 状态卡片 */
+.status-card {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}
+
+.status-item .label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.status-item .value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.status-item .value.highlight {
+  font-size: 36rpx;
+  color: #4A90E2;
+}
+
+.status-divider {
+  height: 1rpx;
+  background: #e8e8e8;
+  margin: 16rpx 0;
+}
+
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.status-row .status-item {
+  flex: 1;
+  min-width: 140rpx;
+  background: #fff;
+  padding: 16rpx;
+  border-radius: 8rpx;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999;
+  text-align: center;
+}
+
+.btn-refresh {
+  width: 100%;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 28rpx;
+  background: #f0f0f0;
+  color: #666;
+  border-radius: 12rpx;
+  border: none;
+}
+
+.btn-refresh::after {
+  border: none;
+}
+
+/* 文件列表 */
+.file-list {
+  max-height: 400rpx;
+  overflow-y: auto;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.file-item.selected {
+  border-color: #4A90E2;
+  background: #EBF5FF;
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.file-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.file-count {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.file-check {
+  font-size: 32rpx;
+  color: #4A90E2;
+  font-weight: 600;
+}
+
+/* 操作按钮 */
+.action-group {
+  margin-bottom: 24rpx;
+}
+
+.action-group:last-child {
+  margin-bottom: 0;
+}
+
+.action-group-title {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.btn-primary {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  background: #4A90E2;
+  color: #fff;
+  border-radius: 16rpx;
+  border: none;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary[disabled] {
+  background: #a0c4e8;
+  color: rgba(255,255,255,0.8);
+}
+
+.btn-batch {
+  background: linear-gradient(135deg, #FF6B35, #FF8C42);
+  font-size: 32rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+}
+
+.btn-batch[disabled] {
+  background: linear-gradient(135deg, #ffb088, #ffcba4);
+}
+
+.btn-outline {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  background: #fff;
+  color: #4A90E2;
+  border-radius: 12rpx;
+  border: 2rpx solid #4A90E2;
+}
+
+.btn-outline::after {
+  border: none;
+}
+
+.btn-outline[disabled] {
+  border-color: #a0c4e8;
+  color: #a0c4e8;
+}
+
+.btn-secondary {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  background: #f0f0f0;
+  color: #333;
+  border-radius: 12rpx;
+  border: none;
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+.btn-test {
+  width: 100%;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 26rpx;
+  background: #E8F5E9;
+  color: #4CAF50;
+  border-radius: 12rpx;
+  border: none;
+}
+
+.btn-test::after {
+  border: none;
+}
+
+/* 导入结果 */
+.result-card {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 24rpx;
+}
+
+.result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.result-item .label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.result-item .value {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.result-item.success .value {
+  color: #4CAF50;
+}
+
+.result-item.error .value {
+  color: #f44336;
+}
+
+/* 危险操作 */
+.danger-section {
+  border: 2rpx solid #ffcdd2;
+}
+
+.btn-danger {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  background: #fff;
+  color: #f44336;
+  border-radius: 12rpx;
+  border: 2rpx solid #f44336;
+}
+
+.btn-danger::after {
+  border: none;
+}
+
+/* 日志 */
+.log-container {
+  max-height: 400rpx;
+  background: #1e1e1e;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  overflow-y: auto;
+}
+
+.log-item {
+  padding: 8rpx 0;
+  border-bottom: 1rpx solid #333;
+  animation: fadeInUp 0.25s ease both;
+}
+
+.log-item:nth-child(1) { animation-delay: 0.02s; }
+.log-item:nth-child(2) { animation-delay: 0.04s; }
+.log-item:nth-child(3) { animation-delay: 0.06s; }
+.log-item:nth-child(4) { animation-delay: 0.08s; }
+.log-item:nth-child(5) { animation-delay: 0.1s; }
+
+.log-text {
+  font-size: 22rpx;
+  color: #d4d4d4;
+  font-family: monospace;
+  word-break: break-all;
+}
+
+.log-empty {
+  text-align: center;
+  padding: 40rpx;
+}
+
+.log-empty text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* ========== 交互动画增强 ========== */
+
+/* 页面入场 */
+.container {
+  animation: fadeIn 0.35s ease;
+}
+
+/* 导航栏入场 */
+.nav-bar {
+  animation: fadeInDown 0.4s ease;
+  transition: box-shadow 0.25s ease;
+}
+
+.nav-bar:active {
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 区块入场序列 */
+.section {
+  animation: fadeInUp 0.4s ease both;
+}
+
+.section:nth-child(2) { animation-delay: 0.1s; }
+.section:nth-child(3) { animation-delay: 0.15s; }
+.section:nth-child(4) { animation-delay: 0.2s; }
+.section:nth-child(5) { animation-delay: 0.25s; }
+.section:nth-child(6) { animation-delay: 0.3s; }
+
+/* 状态卡片计数动画 */
+.status-item .value.highlight {
+  position: relative;
+}
+
+.status-item .value.highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -4rpx;
+  left: 0;
+  width: 100%;
+  height: 3rpx;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  border-radius: 2rpx;
+  animation: progressFill 0.8s ease;
+}
+
+/* 文件列表项增强 */
+.file-item {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.file-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4rpx;
+  background: var(--color-primary);
+  border-radius: 2rpx;
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.file-item.selected::before {
+  transform: scaleY(1);
+}
+
+.file-item:active {
+  transform: scale(0.99);
+}
+
+.file-item.selected {
+  border-color: var(--color-primary);
+  background: #EBF5FF;
+  box-shadow: 0 2rpx 12rpx rgba(74, 144, 226, 0.12);
+}
+
+/* 操作按钮增强 */
+.btn-primary,
+.btn-batch,
+.btn-outline,
+.btn-secondary,
+.btn-test {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary::after,
+.btn-batch::after,
+.btn-outline::after,
+.btn-secondary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+  pointer-events: none;
+}
+
+.btn-primary:active::after,
+.btn-batch:active::after,
+.btn-outline:active::after,
+.btn-secondary:active::after {
+  width: 500rpx;
+  height: 500rpx;
+}
+
+.btn-primary:active,
+.btn-batch:active,
+.btn-outline:active,
+.btn-secondary:active {
+  transform: scale(0.96);
+}
+
+.btn-primary[disabled],
+.btn-batch[disabled] {
+  opacity: 0.6;
+}
+
+/* 批量导入按钮脉冲动画（增强视觉突出） */
+.btn-batch {
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+/* 导入进度动画 */
+.import-progress-bar {
+  height: 8rpx;
+  background: #e8e8e8;
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-top: 12rpx;
+}
+
+.import-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: 4rpx;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.import-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* 导入结果卡片入场 */
+.result-card {
+  animation: fadeInUp 0.4s ease;
+}
+
+.result-item.success .value {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* 危险操作按钮增强 */
+.btn-danger {
+  transition: all 0.2s ease;
+}
+
+.btn-danger:active {
+  background: #fff0f0;
+  transform: scale(0.97);
+}
+
+/* 危险区域边框闪烁 */
+.danger-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.danger-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2rpx solid transparent;
+  border-radius: 16rpx;
+  animation: dangerBorderPulse 2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes dangerBorderPulse {
+  0%, 100% { border-color: rgba(244, 67, 54, 0.3); }
+  50% { border-color: rgba(244, 67, 54, 0.7); }
+}
+
+/* 刷新按钮脉冲 */
+.btn-refresh {
+  transition: all 0.2s ease;
+}
+
+.btn-refresh:active {
+  background: #e0e0e0;
+  transform: scale(0.98);
+}
+
+/* 返回按钮交互 */
+.back-icon {
+  transition: transform 0.2s ease;
+}
+
+.nav-back:active .back-icon {
+  transform: translateX(-4rpx);
+}
+
+/* ========== 响应式适配 ========== */
+@media (max-width: 350px) {
+  .status-row .status-item {
+    min-width: 120rpx;
+    padding: 12rpx 8rpx;
+  }
+
+  .file-name {
+    font-size: 24rpx;
+  }
+
+  .btn-primary,
+  .btn-batch {
+    height: 76rpx;
+    line-height: 76rpx;
+    font-size: 26rpx;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 680rpx;
+    margin: 0 auto;
+  }
+}

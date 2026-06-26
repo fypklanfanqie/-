@@ -1,0 +1,2330 @@
+/* pages/index/index.wxss - 智能推荐首页样式 */
+
+/* ========== 页面容器 ========== */
+.page-container {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding-bottom: 120rpx;
+}
+
+/* ========== 顶部搜索栏 ========== */
+.header-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: linear-gradient(135deg, #4A90E2, #3A7BD5);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 36rpx;
+  padding: 14rpx 24rpx;
+  height: 64rpx;
+}
+
+.search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+  opacity: 0.7;
+}
+
+.search-placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 26rpx;
+}
+
+.header-right {
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}
+
+.user-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+}
+
+/* ========== 表单卡片 ========== */
+.form-card {
+  margin: 20rpx 24rpx;
+  padding: 32rpx;
+}
+
+.form-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 28rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  width: 180rpx;
+  font-size: 28rpx;
+  color: var(--color-text);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.optional-tag {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+  font-weight: 400;
+}
+
+.form-picker {
+  flex: 1;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-value.placeholder {
+  color: var(--color-text-hint);
+}
+
+.picker-arrow {
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+  margin-left: 8rpx;
+  transition: transform 0.3s;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--color-text);
+  height: 60rpx;
+}
+
+/* ========== 高级筛选 ========== */
+.advanced-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  margin-top: 12rpx;
+}
+
+.advanced-toggle-text {
+  font-size: 26rpx;
+  color: var(--color-primary);
+  margin-right: 8rpx;
+}
+
+.advanced-toggle-arrow {
+  font-size: 20rpx;
+  color: var(--color-primary);
+  transition: transform 0.3s;
+}
+
+.advanced-toggle-arrow.arrow-up {
+  transform: rotate(180deg);
+}
+
+.advanced-section {
+  padding-top: 8rpx;
+}
+
+.advanced-item {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.advanced-item .form-label {
+  margin-bottom: 16rpx;
+  width: auto;
+}
+
+/* 选考科目多选标签（可点击选择，支持多选无互斥） */
+.subject-tags {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.subject-tag {
+  font-size: 26rpx;
+  padding: 10rpx 28rpx;
+  border-radius: 28rpx;
+  background-color: #E8E8E8;
+  color: #555555;
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.subject-tag:active {
+  opacity: 0.85;
+  transform: scale(0.95);
+}
+
+.subject-tag-active {
+  background-color: #1677FF;
+  color: #FFFFFF;
+  border-color: #1677FF;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(22, 119, 255, 0.3);
+}
+
+/* 高考模式提示 */
+.gaokao-mode-hint {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+  margin-bottom: 12rpx;
+  padding: 8rpx 16rpx;
+  background-color: rgba(74, 144, 226, 0.05);
+  border-radius: 8rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 选科计数提示 */
+.subject-count-hint {
+  font-size: 22rpx;
+  color: var(--color-primary);
+  margin-top: 8rpx;
+  width: 100%;
+}
+
+/* 选科筛选结果提示 */
+.subject-filter-info {
+  padding: 16rpx 24rpx;
+  margin: 8rpx 0;
+  background-color: rgba(74, 144, 226, 0.06);
+  border-radius: 12rpx;
+  border-left: 6rpx solid var(--color-primary);
+}
+
+.subject-filter-info-text {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+/* 选科无匹配提示 */
+.subject-no-match {
+  padding: 40rpx 24rpx;
+  text-align: center;
+}
+
+.subject-no-match-text {
+  font-size: 28rpx;
+  color: var(--color-text-hint);
+}
+
+/* 职业选择picker */
+.form-picker-full {
+  flex: 1;
+  width: 100%;
+}
+
+/* 职业自动补全 */
+.career-suggestions {
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 2rpx solid var(--color-border);
+  border-radius: var(--radius-sm);
+  margin-top: 8rpx;
+  max-height: 300rpx;
+  overflow-y: auto;
+}
+
+.career-suggestion-item {
+  padding: 16rpx 24rpx;
+  font-size: 26rpx;
+  color: var(--color-text);
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.career-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.career-suggestion-item:active {
+  background-color: rgba(74, 144, 226, 0.06);
+}
+
+/* 推荐按钮 */
+.recommend-btn {
+  margin-top: 32rpx;
+  width: 100%;
+  height: 88rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  letter-spacing: 2rpx;
+}
+
+/* ========== 推荐结果区 ========== */
+.results-section {
+  padding: 0 24rpx;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0 12rpx;
+}
+
+.results-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.results-filters {
+  display: flex;
+  gap: 12rpx;
+}
+
+.filter-picker {
+  flex-shrink: 0;
+}
+
+.filter-btn {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  background-color: rgba(74, 144, 226, 0.08);
+  color: var(--color-primary);
+  border: 1rpx solid rgba(74, 144, 226, 0.2);
+}
+
+.filter-btn-active {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+}
+
+/* ========== 学校卡片 ========== */
+.school-card {
+  margin: 16rpx 0;
+  padding: 28rpx 24rpx;
+}
+
+/* 卡片顶部行 */
+.card-top-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+/* 勾选框 */
+.compare-check {
+  display: flex;
+  align-items: center;
+  margin-right: 16rpx;
+}
+
+.checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border: 2rpx solid #CCCCCC;
+  border-radius: 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #FFFFFF;
+  background-color: #FFFFFF;
+  margin-right: 6rpx;
+  transition: all 0.2s;
+}
+
+.checkbox-checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.compare-text {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+}
+
+/* 认证盾牌 */
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #52C41A, #73D13D);
+  color: #FFFFFF;
+  font-size: 20rpx;
+  font-weight: 600;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  margin-right: 12rpx;
+}
+
+.verified-icon {
+  font-size: 20rpx;
+  margin-right: 2rpx;
+}
+
+.verified-text {
+  font-size: 20rpx;
+}
+
+/* 校徽 */
+.school-logo-wrap {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 12rpx;
+  position: relative;
+  background-color: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.school-logo {
+  width: 100%;
+  height: 100%;
+}
+
+.school-logo-fallback {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(74, 144, 226, 0.1);
+}
+
+/* 冲/稳/保标签 */
+.match-tag {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  margin-left: auto;
+}
+
+.match-tag-chong {
+  background-color: rgba(255, 77, 79, 0.1);
+  color: #FF4D4F;
+  border: 1rpx solid rgba(255, 77, 79, 0.3);
+}
+
+.match-tag-wen {
+  background-color: rgba(82, 196, 26, 0.1);
+  color: #52C41A;
+  border: 1rpx solid rgba(82, 196, 26, 0.3);
+}
+
+.match-tag-bao {
+  background-color: rgba(74, 144, 226, 0.1);
+  color: #4A90E2;
+  border: 1rpx solid rgba(74, 144, 226, 0.3);
+}
+
+/* 院校信息 */
+.school-info {
+  margin-bottom: 12rpx;
+}
+
+.school-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  display: block;
+}
+
+.school-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.school-level {
+  font-size: 22rpx;
+  color: #FF8C42;
+  background-color: rgba(255, 140, 66, 0.1);
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  font-weight: 500;
+}
+
+.school-city {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+/* 省内排名标签 */
+.province-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(74, 144, 226, 0.1);
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+}
+
+.province-rank-text {
+  font-size: 22rpx;
+  color: #4A90E2;
+  font-weight: 500;
+}
+
+/* 学校特色 */
+.school-features {
+  margin-top: 8rpx;
+}
+
+.features-text {
+  font-size: 22rpx;
+  color: #999;
+  line-height: 1.5;
+}
+
+/* 近三年分数 */
+.score-history {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.score-year {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+}
+
+.score-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-top: 4rpx;
+}
+
+.score-rank {
+  font-size: 20rpx;
+  color: var(--color-text-secondary);
+  margin-top: 2rpx;
+}
+
+/* ========== 专业匹配数量 + 展开/收起 ========== */
+.major-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-top: 1rpx solid var(--color-border);
+}
+
+.major-summary:active {
+  background-color: rgba(74, 144, 226, 0.03);
+}
+
+.major-summary-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.major-summary-arrow {
+  font-size: 20rpx;
+  color: var(--color-primary);
+  transition: transform 0.3s ease;
+}
+
+.major-summary-arrow.arrow-up {
+  transform: rotate(180deg);
+}
+
+/* ========== 专业列表（展开后显示） ========== */
+.major-list {
+  padding-top: 8rpx;
+  border-top: 1rpx dashed var(--color-border);
+}
+
+.major-item {
+  padding: 20rpx 16rpx;
+  margin-bottom: 12rpx;
+  background-color: rgba(74, 144, 226, 0.03);
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(74, 144, 226, 0.08);
+}
+
+.major-item:last-child {
+  margin-bottom: 0;
+}
+
+.major-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.major-item-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.major-item-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+/* 专业级冲保稳标签 */
+.major-match-tag {
+  font-size: 20rpx;
+  font-weight: 600;
+  padding: 2rpx 12rpx;
+  border-radius: 14rpx;
+}
+
+.major-match-tag-chong {
+  background-color: rgba(255, 77, 79, 0.1);
+  color: #FF4D4F;
+  border: 1rpx solid rgba(255, 77, 79, 0.3);
+}
+
+.major-match-tag-wen {
+  background-color: rgba(82, 196, 26, 0.1);
+  color: #52C41A;
+  border: 1rpx solid rgba(82, 196, 26, 0.3);
+}
+
+.major-match-tag-bao {
+  background-color: rgba(74, 144, 226, 0.1);
+  color: #4A90E2;
+  border: 1rpx solid rgba(74, 144, 226, 0.3);
+}
+
+.major-item-category {
+  font-size: 22rpx;
+  color: #FF8C42;
+  background-color: rgba(255, 140, 66, 0.1);
+  padding: 2rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.major-item-subjects {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+/* 专业录取分数及省排 */
+.major-admission-row {
+  display: flex;
+  justify-content: space-around;
+  padding: 12rpx 8rpx;
+  margin: 8rpx 0;
+  background-color: rgba(0, 0, 0, 0.02);
+  border-radius: 10rpx;
+}
+
+.major-admission-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.major-admission-label {
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+  margin-bottom: 4rpx;
+}
+
+.major-admission-value {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.major-diff-positive {
+  color: #52C41A;
+}
+
+.major-diff-negative {
+  color: #FF4D4F;
+}
+
+/* 专业近三年分数迷你走势 */
+.major-score-mini-history {
+  display: flex;
+  justify-content: space-around;
+  padding: 8rpx 0;
+  margin-bottom: 6rpx;
+  border-top: 1rpx dotted rgba(0, 0, 0, 0.06);
+}
+
+.mini-score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mini-score-year {
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+}
+
+.mini-score-val {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-top: 2rpx;
+}
+
+.mini-score-rank {
+  font-size: 18rpx;
+  color: var(--color-text-secondary);
+  margin-top: 2rpx;
+}
+
+/* MBTI匹配度进度条 */
+.mbti-match-row {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.mbti-match-label {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 16rpx;
+  background-color: rgba(0, 0, 0, 0.06);
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-right: 12rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 8rpx;
+  transition: width 0.6s ease;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  width: 80rpx;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* 职业关联度标签 */
+.career-tags-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 4rpx 0;
+}
+
+.career-tags-label {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  margin-right: 8rpx;
+  padding-top: 6rpx;
+}
+
+.career-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.career-tag {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  background-color: rgba(255, 140, 66, 0.1);
+  color: #FF8C42;
+  margin-right: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 薪资范围 */
+.salary-row {
+  display: flex;
+  align-items: center;
+  padding: 4rpx 0;
+}
+
+.salary-label {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.salary-value {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+/* 官网链接 */
+.website-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0 0;
+  border-top: 1rpx solid var(--color-border);
+  margin-top: 8rpx;
+}
+
+.website-label {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.website-link {
+  font-size: 22rpx;
+  color: var(--color-primary);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 12rpx;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+  background-color: rgba(74, 144, 226, 0.08);
+}
+
+.copy-text {
+  font-size: 22rpx;
+  color: var(--color-primary);
+}
+
+/* ========== 数据来源标注行（新增） ========== */
+.data-source-row {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 0 0;
+  border-top: 1rpx dashed var(--color-border);
+  margin-top: 4rpx;
+}
+
+.data-source-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+  flex-shrink: 0;
+}
+
+.data-source-text {
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+  line-height: 1.4;
+}
+
+/* ========== 对比浮出面板 ========== */
+.compare-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  box-shadow: 0 -4rpx 24rpx rgba(0, 0, 0, 0.12);
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  z-index: 200;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.compare-panel-show {
+  transform: translateY(0);
+}
+
+.compare-panel-inner {
+  display: flex;
+  align-items: center;
+}
+
+.compare-panel-info {
+  flex: 1;
+}
+
+.compare-panel-text {
+  font-size: 28rpx;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.compare-panel-btn {
+  height: 72rpx;
+  padding: 0 48rpx;
+  font-size: 28rpx;
+  border-radius: 36rpx;
+  margin: 0 20rpx;
+}
+
+.compare-panel-clear {
+  font-size: 26rpx;
+  color: var(--color-text-hint);
+  padding: 12rpx 16rpx;
+}
+
+/* ========== 对比弹窗 ========== */
+.compare-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 300;
+}
+
+.compare-modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.compare-modal-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 80vh;
+  background-color: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.compare-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.compare-modal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.compare-modal-close {
+  font-size: 36rpx;
+  color: var(--color-text-hint);
+  padding: 8rpx;
+}
+
+.compare-modal-body {
+  padding: 24rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  white-space: nowrap;
+}
+
+/* 对比表格 */
+.compare-table {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 100%;
+}
+
+.compare-row {
+  display: flex;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.compare-row:last-child {
+  border-bottom: none;
+}
+
+.compare-row-header {
+  background-color: rgba(74, 144, 226, 0.06);
+}
+
+.compare-cell {
+  flex: 1;
+  min-width: 200rpx;
+  padding: 20rpx 16rpx;
+  font-size: 26rpx;
+  color: var(--color-text);
+  text-align: center;
+  white-space: normal;
+  word-break: break-all;
+}
+
+.compare-cell-label {
+  min-width: 140rpx;
+  max-width: 140rpx;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background-color: rgba(0, 0, 0, 0.02);
+  text-align: left;
+}
+
+.compare-school-name {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.compare-link {
+  font-size: 24rpx;
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ========== 搜索弹窗 ========== */
+.search-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 500;
+}
+
+.search-modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.search-modal-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-modal-header {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background-color: #FFFFFF;
+}
+
+.search-modal-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background-color: #F5F7FA;
+  border-radius: 36rpx;
+  padding: 12rpx 24rpx;
+  height: 72rpx;
+}
+
+.search-modal-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+  opacity: 0.5;
+}
+
+.search-modal-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--color-text);
+  height: 72rpx;
+}
+
+.search-modal-placeholder {
+  color: var(--color-text-hint);
+}
+
+.search-modal-cancel {
+  font-size: 28rpx;
+  color: var(--color-primary);
+  padding: 16rpx 12rpx 16rpx 24rpx;
+  flex-shrink: 0;
+}
+
+/* 搜索Tab */
+.search-tabs {
+  display: flex;
+  padding: 0 24rpx 16rpx;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.search-tab {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  padding: 12rpx 32rpx;
+  border-radius: 28rpx;
+  margin-right: 16rpx;
+  background-color: #F5F7FA;
+}
+
+.search-tab-active {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+/* 搜索结果 */
+.search-results {
+  flex: 1;
+  padding: 16rpx 24rpx;
+}
+
+.search-result-item {
+  margin-bottom: 8rpx;
+}
+
+.search-result-card {
+  padding: 20rpx 24rpx;
+  background-color: #F9FAFC;
+  border-radius: 12rpx;
+}
+
+/* 搜索院校卡片可点击 */
+.search-result-uni-card:active {
+  background-color: rgba(74, 144, 226, 0.08);
+}
+
+/* 搜索院校分数预览 */
+.search-result-score-preview {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+  padding: 10rpx 14rpx;
+  background-color: rgba(74, 144, 226, 0.06);
+  border-radius: 8rpx;
+}
+
+.search-result-score-label {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}
+
+.search-result-score-val {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin: 0 12rpx;
+}
+
+.search-result-hint {
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+  margin-left: auto;
+}
+
+/* 搜索结果中的招生办官网链接 */
+.search-result-website {
+  display: flex;
+  align-items: center;
+  margin-top: 14rpx;
+  padding: 10rpx 14rpx;
+  background-color: rgba(74, 144, 226, 0.05);
+  border-radius: 8rpx;
+  border: 1rpx solid rgba(74, 144, 226, 0.12);
+}
+
+.search-result-website-label {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.search-result-website-link {
+  font-size: 20rpx;
+  color: var(--color-primary);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0 10rpx;
+}
+
+.search-result-copy-btn {
+  font-size: 20rpx;
+  color: var(--color-primary);
+  padding: 4rpx 12rpx;
+  border: 1rpx solid var(--color-primary);
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.search-result-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.search-result-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-right: 12rpx;
+}
+
+.search-result-type {
+  font-size: 20rpx;
+  flex-shrink: 0;
+}
+
+.search-result-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.search-result-city {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.search-result-level {
+  font-size: 22rpx;
+  color: #FF8C42;
+  background-color: rgba(255, 140, 66, 0.1);
+  padding: 2rpx 10rpx;
+  border-radius: 10rpx;
+}
+
+.search-result-features {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+}
+
+.search-result-category {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.search-result-subjects {
+  font-size: 24rpx;
+  color: var(--color-primary);
+}
+
+.search-result-desc {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  margin-top: 8rpx;
+  line-height: 1.5;
+}
+
+.search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.search-empty-text {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: 8rpx;
+}
+
+.search-empty-hint {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+}
+
+.search-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 80rpx 40rpx;
+}
+
+.search-hint-icon {
+  font-size: 64rpx;
+  margin-bottom: 24rpx;
+}
+
+.search-hint-text {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: 12rpx;
+}
+
+.search-hint-example {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  background-color: #F5F7FA;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+/* ========== 大学专业详情弹窗 ========== */
+.uni-major-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 600;
+}
+
+.uni-major-modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.uni-major-modal-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 85vh;
+  background-color: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.uni-major-modal-header {
+  padding: 32rpx 28rpx 20rpx;
+  border-bottom: 1rpx solid var(--color-border);
+  background: linear-gradient(135deg, #F5F7FA, #FFFFFF);
+}
+
+.uni-major-modal-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.uni-major-modal-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.uni-major-modal-close {
+  font-size: 36rpx;
+  color: var(--color-text-hint);
+  padding: 8rpx;
+}
+
+/* 彩蛋标签 - 智能制造专业卡片右上角 */
+.easter-egg-tag {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53, #FECF6A);
+  padding: 6rpx 14rpx;
+  border-radius: 16rpx;
+  white-space: nowrap;
+  z-index: 10;
+  animation: easterEggPulse 2s ease-in-out infinite;
+  box-shadow: 0 2rpx 12rpx rgba(255, 107, 107, 0.4);
+}
+
+@keyframes easterEggPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.05); }
+}
+
+.uni-major-modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+  margin-bottom: 8rpx;
+}
+
+.uni-major-modal-city {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.uni-major-modal-level {
+  font-size: 22rpx;
+  color: #FF8C42;
+  background-color: rgba(255, 140, 66, 0.1);
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+}
+
+.uni-major-modal-double {
+  font-size: 22rpx;
+  color: #4A90E2;
+  background-color: rgba(74, 144, 226, 0.1);
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+}
+
+.uni-major-modal-features {
+  margin-bottom: 6rpx;
+}
+
+.uni-major-modal-features-text {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+}
+
+/* 大学专业详情弹窗中的招生办官网 */
+.uni-major-modal-website {
+  display: flex;
+  align-items: center;
+  margin: 12rpx 0 6rpx;
+  padding: 10rpx 14rpx;
+  background-color: rgba(74, 144, 226, 0.05);
+  border-radius: 8rpx;
+  border: 1rpx solid rgba(74, 144, 226, 0.12);
+}
+
+.uni-major-modal-website-label {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.uni-major-modal-website-link {
+  font-size: 22rpx;
+  color: var(--color-primary);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0 10rpx;
+}
+
+.uni-major-modal-copy-btn {
+  font-size: 20rpx;
+  color: #4A90E2;
+  padding: 4rpx 16rpx;
+  border: 1rpx solid #4A90E2;
+  border-radius: 14rpx;
+  flex-shrink: 0;
+}
+
+.uni-major-modal-count {
+  font-size: 24rpx;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.uni-major-modal-body {
+  flex: 1;
+  height: 0;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.uni-major-modal-item {
+  position: relative;
+  padding: 20rpx 20rpx;
+  margin-bottom: 12rpx;
+  background-color: #F9FAFC;
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+}
+
+.uni-major-modal-item:last-child {
+  margin-bottom: 0;
+}
+
+.uni-major-modal-item-header {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 6rpx;
+}
+
+.uni-major-modal-item-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.uni-major-modal-item-category {
+  font-size: 20rpx;
+  color: #FF8C42;
+  background-color: rgba(255, 140, 66, 0.1);
+  padding: 2rpx 10rpx;
+  border-radius: 10rpx;
+}
+
+.uni-major-modal-item-hot {
+  font-size: 20rpx;
+  color: #FF4D4F;
+  background-color: rgba(255, 77, 79, 0.08);
+  padding: 2rpx 10rpx;
+  border-radius: 10rpx;
+}
+
+.uni-major-modal-item-subjects {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+/* 专业分数排行 */
+.uni-major-score-row {
+  display: flex;
+  gap: 24rpx;
+  padding: 10rpx 14rpx;
+  background-color: rgba(74, 144, 226, 0.04);
+  border-radius: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+.uni-major-score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.uni-major-score-label {
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+  margin-bottom: 2rpx;
+}
+
+.uni-major-score-val {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* 近三年专业分数 */
+.uni-major-mini-history {
+  display: flex;
+  justify-content: space-around;
+  padding: 8rpx 0;
+  margin-bottom: 6rpx;
+  border-top: 1rpx dotted rgba(0, 0, 0, 0.06);
+}
+
+.uni-mini-score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.uni-mini-score-year {
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+}
+
+.uni-mini-score-val {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-top: 2rpx;
+}
+
+.uni-mini-score-rank {
+  font-size: 18rpx;
+  color: var(--color-text-secondary);
+  margin-top: 2rpx;
+}
+
+/* 薪资 */
+.uni-major-salary-row {
+  padding-top: 6rpx;
+  border-top: 1rpx dotted rgba(0, 0, 0, 0.06);
+}
+
+.uni-major-salary-text {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}
+
+/* ========== 响应式适配 ========== */
+
+/* ========== 梯度汇总标签（新增） ========== */
+.gradient-summary {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 12rpx;
+}
+
+/* ========== 冲/稳/保独立筛选按钮栏（新增） ========== */
+.gradient-filter-bar {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.gradient-filter-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  padding: 14rpx 20rpx;
+  border-radius: 28rpx;
+  background-color: #E0E0E0;
+  border: 2rpx solid transparent;
+  transition: all 0.25s ease;
+}
+
+.gradient-filter-btn:active {
+  opacity: 0.85;
+  transform: scale(0.96);
+}
+
+.gradient-filter-btn-active {
+  border: 2rpx solid rgba(22, 119, 255, 0.3);
+}
+
+.gradient-filter-btn-active.gradient-filter-btn-chong {
+  background-color: #FF4D4F;
+  border-color: #FF4D4F;
+}
+
+.gradient-filter-btn-active.gradient-filter-btn-wen {
+  background-color: #FAAD14;
+  border-color: #FAAD14;
+}
+
+.gradient-filter-btn-active.gradient-filter-btn-bao {
+  background-color: #52C41A;
+  border-color: #52C41A;
+}
+
+.gradient-filter-btn-icon {
+  font-size: 26rpx;
+}
+
+.gradient-filter-btn-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #666;
+}
+
+.gradient-filter-btn-active .gradient-filter-btn-text {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.gradient-filter-btn-active .gradient-filter-btn-icon {
+  filter: brightness(10);
+}
+
+.gradient-tag {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 14rpx;
+  border-radius: 12rpx;
+}
+
+.gradient-tag-chong {
+  color: #FF4D4F;
+  background-color: rgba(255, 77, 79, 0.1);
+}
+
+.gradient-tag-wen {
+  color: #FAAD14;
+  background-color: rgba(250, 173, 20, 0.1);
+}
+
+.gradient-tag-bao {
+  color: #52C41A;
+  background-color: rgba(82, 196, 26, 0.1);
+}
+
+.gradient-settings-btn {
+  font-size: 28rpx;
+  color: var(--color-text-hint);
+  padding: 4rpx 8rpx;
+  margin-left: 4rpx;
+}
+
+/* ========== 录取概率徽章（新增） ========== */
+.admission-prob-badge {
+  display: flex;
+  align-items: center;
+  margin-left: 8rpx;
+  padding: 3rpx 10rpx;
+  border-radius: 16rpx;
+  background-color: rgba(82, 196, 26, 0.1);
+}
+
+.admission-prob-value {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #52C41A;
+}
+
+/* ========== 专业录取概率条（新增） ========== */
+.major-prob-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+  padding: 8rpx 12rpx;
+  background-color: rgba(74, 144, 226, 0.04);
+  border-radius: 8rpx;
+}
+
+.major-prob-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.major-prob-label {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.major-prob-bar-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.major-prob-bar {
+  flex: 1;
+  height: 12rpx;
+  background-color: #E8E8E8;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.major-prob-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+.major-prob-fill-chong {
+  background: linear-gradient(90deg, #FF7875, #FF4D4F);
+}
+
+.major-prob-fill-wen {
+  background: linear-gradient(90deg, #FFC53D, #FAAD14);
+}
+
+.major-prob-fill-bao {
+  background: linear-gradient(90deg, #73D13D, #52C41A);
+}
+
+.major-prob-text {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  min-width: 60rpx;
+  text-align: right;
+}
+
+/* ========== 大小年波动标记（新增） ========== */
+.major-volatility {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  flex-shrink: 0;
+  padding: 4rpx 10rpx;
+  border-radius: 12rpx;
+  background-color: rgba(250, 173, 20, 0.1);
+}
+
+.volatility-icon {
+  font-size: 20rpx;
+}
+
+.volatility-text {
+  font-size: 20rpx;
+  color: #FAAD14;
+  font-weight: 500;
+}
+
+/* ========== 梯度设置弹窗（新增） ========== */
+.gradient-settings-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 700;
+}
+
+.gradient-settings-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.gradient-settings-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 28rpx;
+  padding-bottom: calc(28rpx + env(safe-area-inset-bottom));
+}
+
+.gradient-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.gradient-settings-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.gradient-settings-close {
+  font-size: 36rpx;
+  color: var(--color-text-hint);
+  padding: 8rpx;
+}
+
+.gradient-settings-body {
+  padding: 12rpx 0;
+}
+
+.gradient-settings-hint {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  margin-bottom: 24rpx;
+  line-height: 1.5;
+}
+
+.gradient-setting-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  gap: 12rpx;
+}
+
+.gradient-setting-label {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.gradient-label-chong {
+  background-color: #FF4D4F;
+}
+
+.gradient-label-wen {
+  background-color: #FAAD14;
+}
+
+.gradient-label-bao {
+  background-color: #52C41A;
+}
+
+.gradient-setting-input {
+  width: 100rpx;
+  height: 64rpx;
+  border: 1rpx solid var(--color-border);
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--color-text);
+}
+
+.gradient-setting-sep {
+  font-size: 28rpx;
+  color: var(--color-text-hint);
+}
+
+.gradient-setting-unit {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.gradient-settings-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--color-border);
+}
+
+.gradient-reset-btn {
+  padding: 16rpx 40rpx;
+  border-radius: 32rpx;
+  background-color: #F5F7FA;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.gradient-confirm-btn {
+  padding: 16rpx 40rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #4A90E2, #3A7BD5);
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* ========== 卡片入场动画序列 ========== */
+.school-card {
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* 交错入场延迟 - 为列表中的卡片添加 */
+.school-card:nth-child(1) { animation-delay: 0.05s; }
+.school-card:nth-child(2) { animation-delay: 0.1s; }
+.school-card:nth-child(3) { animation-delay: 0.15s; }
+.school-card:nth-child(4) { animation-delay: 0.2s; }
+.school-card:nth-child(5) { animation-delay: 0.25s; }
+
+/* ========== 骨架屏加载 ========== */
+.skeleton-screen {
+  padding: 20rpx 24rpx;
+}
+
+.skeleton-card-item {
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  padding: 28rpx 24rpx;
+  margin: 16rpx 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.skeleton-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-line {
+  height: 24rpx;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 6rpx;
+}
+
+.skeleton-line-short {
+  width: 45%;
+}
+
+.skeleton-line-mid {
+  width: 70%;
+}
+
+.skeleton-line-wide {
+  width: 90%;
+}
+
+.skeleton-block {
+  height: 80rpx;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.skeleton-circle {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  margin-right: 16rpx;
+}
+
+.skeleton-tag {
+  width: 80rpx;
+  height: 36rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  margin-left: auto;
+}
+
+/* ========== 顶部导航栏增强 ========== */
+.header-bar {
+  transition: box-shadow 0.3s ease;
+}
+
+.header-bar.scrolled {
+  box-shadow: 0 4rpx 20rpx rgba(58, 123, 213, 0.3);
+}
+
+.search-box {
+  transition: background-color 0.2s ease;
+}
+
+.search-box:active {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ========== 表单卡片增强 ========== */
+.form-card {
+  animation: fadeInDown 0.45s ease;
+}
+
+.form-item {
+  transition: background-color 0.2s ease;
+}
+
+.form-item:active {
+  background-color: rgba(74, 144, 226, 0.03);
+}
+
+/* 推荐按钮脉冲动画 */
+.recommend-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.recommend-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.recommend-btn:active::after {
+  width: 600rpx;
+  height: 600rpx;
+}
+
+.recommend-btn:active {
+  transform: scale(0.97);
+}
+
+/* ========== 梯度筛选按钮栏增强 ========== */
+.gradient-filter-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gradient-filter-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28rpx;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gradient-filter-btn:active::after {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.gradient-filter-btn-active {
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15);
+  transform: translateY(-2rpx);
+}
+
+.gradient-filter-btn-active.gradient-filter-btn-chong {
+  box-shadow: 0 4rpx 16rpx rgba(255, 77, 79, 0.35);
+}
+
+.gradient-filter-btn-active.gradient-filter-btn-wen {
+  box-shadow: 0 4rpx 16rpx rgba(250, 173, 20, 0.35);
+}
+
+.gradient-filter-btn-active.gradient-filter-btn-bao {
+  box-shadow: 0 4rpx 16rpx rgba(82, 196, 26, 0.35);
+}
+
+/* ========== 结果区域加载状态 ========== */
+.results-section {
+  animation: fadeIn 0.4s ease;
+}
+
+/* ========== 弹窗通用动画 ========== */
+
+/* 对比弹窗 */
+.compare-modal-mask {
+  animation: maskIn 0.3s ease both;
+}
+
+.compare-modal-content {
+  animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* 搜索弹窗 */
+.search-modal-mask {
+  animation: maskIn 0.25s ease both;
+}
+
+.search-modal-content {
+  animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* 搜索Tab动画 */
+.search-tab {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-tab:active {
+  transform: scale(0.95);
+}
+
+.search-tab-active {
+  box-shadow: 0 4rpx 12rpx rgba(74, 144, 226, 0.3);
+  transform: translateY(-1rpx);
+}
+
+/* 搜索结果项入场 */
+.search-result-item {
+  animation: fadeInUp 0.3s ease both;
+}
+
+.search-result-item:nth-child(1) { animation-delay: 0.05s; }
+.search-result-item:nth-child(2) { animation-delay: 0.1s; }
+.search-result-item:nth-child(3) { animation-delay: 0.15s; }
+.search-result-item:nth-child(4) { animation-delay: 0.2s; }
+.search-result-item:nth-child(5) { animation-delay: 0.25s; }
+
+/* 大学专业详情弹窗 */
+.uni-major-modal-mask {
+  animation: maskIn 0.3s ease both;
+}
+
+.uni-major-modal-content {
+  animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* 梯度设置弹窗 */
+.gradient-settings-mask {
+  animation: maskIn 0.3s ease both;
+}
+
+.gradient-settings-content {
+  animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ========== 冲/稳/保标签动画 ========== */
+.match-tag {
+  transition: all 0.25s ease;
+}
+
+.match-tag:active {
+  transform: scale(0.92);
+}
+
+.match-tag-chong {
+  box-shadow: 0 2rpx 8rpx rgba(255, 77, 79, 0.15);
+}
+
+.match-tag-wen {
+  box-shadow: 0 2rpx 8rpx rgba(82, 196, 26, 0.15);
+}
+
+.match-tag-bao {
+  box-shadow: 0 2rpx 8rpx rgba(74, 144, 226, 0.15);
+}
+
+/* ========== 对比浮出面板增强 ========== */
+.compare-panel {
+  backdrop-filter: blur(20rpx);
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx 24rpx 0 0;
+}
+
+.compare-panel-btn {
+  transition: all 0.2s ease;
+}
+
+.compare-panel-btn:active {
+  transform: scale(0.95);
+}
+
+/* ========== 专业列表项动画 ========== */
+.major-item {
+  animation: fadeInUp 0.3s ease both;
+  transition: all 0.2s ease;
+}
+
+.major-item:active {
+  background-color: rgba(74, 144, 226, 0.06);
+  transform: scale(0.99);
+}
+
+.major-item:nth-child(1) { animation-delay: 0.05s; }
+.major-item:nth-child(2) { animation-delay: 0.1s; }
+.major-item:nth-child(3) { animation-delay: 0.15s; }
+.major-item:nth-child(4) { animation-delay: 0.2s; }
+.major-item:nth-child(5) { animation-delay: 0.25s; }
+
+/* ========== 进度条动画增强 ========== */
+.progress-fill {
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* MBTI进度条颜色 */
+.progress-fill-high {
+  background: linear-gradient(90deg, #52C41A, #73D13D);
+}
+
+.progress-fill-mid {
+  background: linear-gradient(90deg, #FAAD14, #FFC53D);
+}
+
+.progress-fill-low {
+  background: linear-gradient(90deg, #FF7875, #FF4D4F);
+}
+
+/* ========== 选科标签动画增强 ========== */
+.subject-tag {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.subject-tag:active {
+  transform: scale(0.93);
+}
+
+.subject-tag-active {
+  box-shadow: 0 4rpx 12rpx rgba(22, 119, 255, 0.35);
+  transform: translateY(-1rpx);
+}
+
+/* ========== 大学专业详情弹窗增强 ========== */
+.uni-major-modal-item {
+  transition: all 0.2s ease;
+}
+
+.uni-major-modal-item:active {
+  background-color: rgba(74, 144, 226, 0.04);
+  transform: scale(0.99);
+}
+
+/* 彩蛋标签增强 */
+.easter-egg-tag {
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+/* ========== 响应式适配（原有） ========== */
+@media (max-width: 350px) {
+  .form-label {
+    width: 140rpx;
+    font-size: 26rpx;
+  }
+
+  .school-card {
+    padding: 20rpx;
+  }
+
+  .school-name {
+    font-size: 28rpx;
+  }
+
+  .score-value {
+    font-size: 24rpx;
+  }
+}
+
+@media (min-width: 768px) {
+  .results-section {
+    max-width: 680rpx;
+    margin: 0 auto;
+  }
+
+  .form-card {
+    max-width: 680rpx;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

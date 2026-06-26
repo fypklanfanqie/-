@@ -1,0 +1,606 @@
+<!-- pages/index/index.wxml - 智能推荐首页模板 -->
+<wxs module="fmt">
+  // 安全格式化概率值：null/undefined/NaN 统一返回 '--'
+  var safeProb = function(prob) {
+    if (prob === null || prob === undefined) return '--';
+    var num = +prob;
+    if (isNaN(num) || num < 0) return '--';
+    return Math.round(num);
+  }
+  var safeProbWidth = function(prob) {
+    if (prob === null || prob === undefined) return 0;
+    var num = +prob;
+    if (isNaN(num) || num < 0) return 0;
+    return Math.min(100, Math.max(0, Math.round(num)));
+  }
+  module.exports = {
+    safeProb: safeProb,
+    safeProbWidth: safeProbWidth
+  }
+</wxs>
+<view class="page-container">
+
+  <!-- ========== 顶部搜索栏 + 用户头像 ========== -->
+  <view class="header-bar">
+    <view class="search-box" bindtap="onSearchTap">
+      <image class="search-icon" src="/images/icon-search.png" mode="aspectFit" />
+      <text class="search-placeholder">搜索院校或专业...</text>
+    </view>
+    <view class="header-right">
+      <image class="user-avatar" src="{{userInfo.avatar_url || '/images/default-avatar.png'}}" mode="aspectFill" bindtap="onAvatarTap" />
+    </view>
+  </view>
+
+  <!-- ========== 高考信息输入表单 ========== -->
+  <view class="form-card card">
+    <view class="form-title">填写高考信息</view>
+
+    <!-- 省份选择 -->
+    <view class="form-item">
+      <text class="form-label">省份</text>
+      <picker class="form-picker" mode="selector" range="{{provinceList}}" value="{{provinceIndex}}" bindchange="onProvinceChange">
+        <view class="picker-value {{formData.province ? '' : 'placeholder'}}">
+          {{formData.province || '请选择省份'}}
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 高考总分 -->
+    <view class="form-item">
+      <text class="form-label">高考总分</text>
+      <input class="form-input" type="digit" placeholder="请输入高考分数" value="{{formData.score}}" bindinput="onScoreInput" />
+    </view>
+
+    <!-- 位次（选填） -->
+    <view class="form-item">
+      <text class="form-label">位次 <text class="optional-tag">选填</text></text>
+      <input class="form-input" type="number" placeholder="全省排名位次" value="{{formData.rank}}" bindinput="onRankInput" />
+    </view>
+
+    <!-- 高级筛选（可展开/收起） -->
+    <view class="advanced-toggle" bindtap="toggleAdvanced">
+      <text class="advanced-toggle-text">{{showAdvanced ? '收起高级筛选' : '展开高级筛选'}}</text>
+      <text class="advanced-toggle-arrow {{showAdvanced ? 'arrow-up' : 'arrow-down'}}">▾</text>
+    </view>
+
+    <view class="advanced-section" wx:if="{{showAdvanced}}">
+      <!-- 选考科目（点击选择） -->
+      <view class="form-item advanced-item">
+        <text class="form-label">选考科目 <text class="optional-tag">可多选</text></text>
+        <text class="gaokao-mode-hint" wx:if="{{gaokaoModeDesc}}">{{gaokaoModeDesc}}</text>
+        <view class="subject-tags">
+          <view
+            wx:for="{{subjectOptions}}"
+            wx:key="*this"
+            class="subject-tag {{formData.selectedSubjects.indexOf(item) !== -1 ? 'subject-tag-active' : ''}}"
+            data-subject="{{item}}"
+            bindtap="onSubjectToggle"
+          >{{item}}</view>
+        </view>
+        <text class="subject-count-hint" wx:if="{{subjectOptions.length > 0}}">已选 {{formData.selectedSubjects.length}}/{{subjectMaxSelect}} 门</text>
+      </view>
+
+      <!-- MBTI性格类型 -->
+      <view class="form-item advanced-item">
+        <text class="form-label">MBTI性格类型</text>
+        <picker class="form-picker" mode="selector" range="{{mbtiTypeNames}}" value="{{mbtiIndex}}" bindchange="onMbtiChange">
+          <view class="picker-value {{formData.mbti ? '' : 'placeholder'}}">
+            {{formData.mbti ? formData.mbti + ' - ' + mbtiDescriptions[formData.mbti] : '请选择MBTI类型'}}
+            <text class="picker-arrow">▾</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 期望职业 -->
+      <view class="form-item advanced-item">
+        <text class="form-label">期望职业</text>
+        <picker class="form-picker-full" mode="selector" range="{{careerOptions}}" value="{{careerIndex}}" bindchange="onCareerChange">
+          <view class="picker-value {{formData.career ? '' : 'placeholder'}}">
+            {{formData.career || '请选择期望职业'}}
+            <text class="picker-arrow">▾</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 期望最低月薪 -->
+      <view class="form-item advanced-item">
+        <text class="form-label">期望最低月薪（元）</text>
+        <input class="form-input" type="digit" placeholder="如：8000" value="{{formData.expectedSalary}}" bindinput="onSalaryInput" />
+      </view>
+    </view>
+
+    <!-- 开始推荐按钮 -->
+    <button class="btn-primary recommend-btn" bindtap="onRecommend" loading="{{loading}}">
+      {{loading ? '智能分析中...' : '开始推荐'}}
+    </button>
+  </view>
+
+  <!-- ========== 推荐结果展示区 ========== -->
+  <view class="results-section" wx:if="{{results.length > 0}}">
+    <!-- 选科筛选提示 -->
+    <view class="subject-filter-info" wx:if="{{showSubjectFilterInfo}}">
+      <text class="subject-filter-info-text">已根据您的选科自动过滤了{{subjectFilteredCount}}个不符合要求的专业</text>
+    </view>
+    <!-- 选科无匹配提示 -->
+    <view class="subject-no-match" wx:if="{{showSubjectNoMatch}}">
+      <text class="subject-no-match-text">暂无符合您选科要求的专业，请调整选科条件</text>
+    </view>
+    <view class="results-header">
+      <text class="results-title">推荐结果（共{{filteredResults.length}}所学校）</text>
+      <!-- 梯度汇总 + 梯度设置按钮 -->
+      <view class="gradient-summary">
+        <view class="gradient-tag gradient-tag-chong">冲 {{gradientSummary.chong}}</view>
+        <view class="gradient-tag gradient-tag-wen">稳 {{gradientSummary.wen}}</view>
+        <view class="gradient-tag gradient-tag-bao">保 {{gradientSummary.bao}}</view>
+        <view class="gradient-settings-btn" bindtap="onGradientSettingsTap">⚙</view>
+      </view>
+      <!-- 冲/稳/保独立筛选按钮（新增） -->
+      <view class="gradient-filter-bar">
+        <view
+          wx:for="{{gradientFilterOptions}}"
+          wx:key="key"
+          class="gradient-filter-btn gradient-filter-btn-{{item.key}} {{gradientFilter.indexOf(item.key) !== -1 ? 'gradient-filter-btn-active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onGradientFilterToggle"
+        >
+          <text class="gradient-filter-btn-icon">{{item.icon}}</text>
+          <text class="gradient-filter-btn-text">{{item.label}}</text>
+        </view>
+      </view>
+      <!-- 按层次、城市筛选按钮 -->
+      <view class="results-filters">
+        <picker class="filter-picker" mode="selector" range="{{levelFilterOptions}}" value="{{levelFilterIndex}}" bindchange="onLevelFilter">
+          <view class="filter-btn {{levelFilterIndex > 0 ? 'filter-btn-active' : ''}}">
+            {{levelFilterOptions[levelFilterIndex]}}
+          </view>
+        </picker>
+        <picker class="filter-picker" mode="selector" range="{{cityFilterOptions}}" value="{{cityFilterIndex}}" bindchange="onCityFilter">
+          <view class="filter-btn {{cityFilterIndex > 0 ? 'filter-btn-active' : ''}}">
+            {{cityFilterOptions[cityFilterIndex]}}
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 学校卡片列表 -->
+    <view class="school-card card" wx:for="{{filteredResults}}" wx:key="id" wx:for-item="school" wx:for-index="idx">
+      <!-- 卡片顶部：勾选 + 认证 + 校徽 + 标签 -->
+      <view class="card-top-row">
+        <!-- 勾选框（最多3个） -->
+        <view class="compare-check" bindtap="onCompareCheck" data-id="{{school.id}}">
+          <view class="checkbox {{compareIds.indexOf(school.id) !== -1 ? 'checkbox-checked' : ''}}">
+            <text wx:if="{{compareIds.indexOf(school.id) !== -1}}">✓</text>
+          </view>
+          <text class="compare-text">对比</text>
+        </view>
+        <!-- 认证盾牌 -->
+        <view class="verified-badge" wx:if="{{school.isVerified}}">
+          <text class="verified-icon">盾</text>
+          <text class="verified-text">认证</text>
+        </view>
+        <!-- 校徽 -->
+        <view class="school-logo-wrap">
+          <image
+            class="school-logo"
+            src="{{school.logoUrl}}"
+            mode="aspectFit"
+            binderror="onLogoError"
+            data-name="{{school.universityName}}"
+            data-id="{{school.id}}"
+          />
+          <view class="school-logo-fallback" wx:if="{{school.showLogoFallback}}">
+            {{school.universityName.substring(0, 2)}}
+          </view>
+        </view>
+        <!-- 冲/稳/保标签 + 录取概率 -->
+        <view class="match-tag match-tag-{{school.matchType}}">{{school.matchLabel}}</view>
+        <view class="admission-prob-badge">
+          <text class="admission-prob-value">{{fmt.safeProb(school.admissionProbability)}}%</text>
+        </view>
+      </view>
+
+      <!-- 院校名称、层次、城市 -->
+      <view class="school-info">
+        <text class="school-name">{{school.universityName}}</text>
+        <view class="school-meta">
+          <text class="school-level">{{school.level}}</text>
+          <text class="school-city">{{school.city}}</text>
+          <view class="province-rank-badge" wx:if="{{school.provinceRank}}">
+            <text class="province-rank-text">省内排第{{school.provinceRank}}名</text>
+          </view>
+        </view>
+        <view class="school-features" wx:if="{{school.features}}">
+          <text class="features-text">{{school.features}}</text>
+        </view>
+      </view>
+
+      <!-- 近三年最低分及位次 -->
+      <view class="score-history">
+        <view class="score-item" wx:for="{{school.scoreHistory}}" wx:key="year" wx:for-item="score">
+          <text class="score-year">{{score.year}}</text>
+          <text class="score-value">{{score.score || '-'}}分</text>
+          <text class="score-rank">位次{{score.rank || '-'}}</text>
+        </view>
+      </view>
+
+      <!-- 匹配专业数量 + 展开/收起 -->
+      <view class="major-summary" bindtap="onToggleSchool" data-school-id="{{school.id}}">
+        <text class="major-summary-text">匹配专业：{{school.majorCount}}个</text>
+        <text class="major-summary-arrow {{expandedSchools[school.id] ? 'arrow-up' : ''}}">▾</text>
+      </view>
+
+      <!-- 专业列表（可展开/收起） -->
+      <view class="major-list" wx:if="{{expandedSchools[school.id]}}">
+        <view class="major-item" wx:for="{{school.majors}}" wx:key="majorId" wx:for-item="major">
+          <view class="major-item-header">
+            <text class="major-item-name">{{major.majorName}}</text>
+            <view class="major-item-right">
+              <text class="major-match-tag major-match-tag-{{major.matchType}}">{{major.matchLabel}}</text>
+              <text class="major-item-category">{{major.majorCategory}}</text>
+            </view>
+          </view>
+          <text class="major-item-subjects">选科要求：{{major.subjectsRequired || '不限'}}</text>
+
+          <!-- 录取概率 + 大小年标记（新增） -->
+          <view class="major-prob-row">
+            <view class="major-prob-item">
+              <text class="major-prob-label">录取概率</text>
+              <view class="major-prob-bar-wrap">
+                <view class="major-prob-bar">
+                  <view class="major-prob-fill major-prob-fill-{{major.matchType}}" style="width: {{fmt.safeProbWidth(major.admissionProbability)}}%;"></view>
+                </view>
+                <text class="major-prob-text">{{fmt.safeProb(major.admissionProbability)}}%</text>
+              </view>
+            </view>
+            <view class="major-volatility" wx:if="{{major.volatilityLevel !== 'none'}}">
+              <text class="volatility-icon">⚡</text>
+              <text class="volatility-text">{{major.volatilityLevel === 'strong' ? '大小年' : '波动'}}</text>
+            </view>
+          </view>
+
+          <!-- 该专业录取最低分及省排名 -->
+          <view class="major-admission-row">
+            <view class="major-admission-item">
+              <text class="major-admission-label">专业最低分</text>
+              <text class="major-admission-value">{{major.admissionScore}}分</text>
+            </view>
+            <view class="major-admission-item">
+              <text class="major-admission-label">省排位次</text>
+              <text class="major-admission-value">{{major.admissionRank || '-'}}</text>
+            </view>
+            <view class="major-admission-item">
+              <text class="major-admission-label">分差</text>
+              <text class="major-admission-value major-diff-{{major.scoreDiff >= 0 ? 'positive' : 'negative'}}">{{major.scoreDiff >= 0 ? '+' : ''}}{{major.scoreDiff}}分</text>
+            </view>
+          </view>
+
+          <!-- 近三年专业分数走势 -->
+          <view class="major-score-mini-history" wx:if="{{major.scoreHistory}}">
+            <view class="mini-score-item" wx:for="{{major.scoreHistory}}" wx:key="year" wx:for-item="ms">
+              <text class="mini-score-year">{{ms.year}}</text>
+              <text class="mini-score-val">{{ms.score || '-'}}分</text>
+              <text class="mini-score-rank">位{{ms.rank || '-'}}</text>
+            </view>
+          </view>
+
+          <!-- MBTI匹配度 -->
+          <view class="mbti-match-row" wx:if="{{major.mbtiMatchPercent > 0}}">
+            <text class="mbti-match-label">MBTI匹配度</text>
+            <view class="progress-bar">
+              <view class="progress-fill" style="width: {{major.mbtiMatchPercent}}%; background-color: {{major.mbtiMatchPercent >= 80 ? '#52C41A' : major.mbtiMatchPercent >= 50 ? '#FAAD14' : '#FF4D4F'}};"></view>
+            </view>
+            <text class="progress-text">{{major.mbtiMatchPercent}}%</text>
+          </view>
+
+          <!-- 职业关联度标签 -->
+          <view class="career-tags-row" wx:if="{{major.careerTags.length > 0}}">
+            <text class="career-tags-label">职业关联：</text>
+            <view class="career-tag-list">
+              <text class="career-tag" wx:for="{{major.careerTags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+            </view>
+          </view>
+
+          <!-- 毕业薪资范围 -->
+          <view class="salary-row" wx:if="{{major.salaryRange}}">
+            <text class="salary-label">毕业薪资范围：</text>
+            <text class="salary-value">{{major.salaryRange}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 招生办官网链接 -->
+      <view class="website-row" wx:if="{{school.website}}">
+        <text class="website-label">招生办官网：</text>
+        <text class="website-link" bindtap="onCopyWebsite" data-url="{{school.website}}">{{school.website}}</text>
+        <view class="copy-btn" bindtap="onCopyWebsite" data-url="{{school.website}}">
+          <text class="copy-text">复制</text>
+        </view>
+      </view>
+
+      <!-- 数据来源标注（新增） -->
+      <view class="data-source-row" wx:if="{{school.dataSourceSummary}}">
+        <text class="data-source-icon">📋</text>
+        <text class="data-source-text">{{school.dataSourceSummary}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无结果提示 -->
+  <view class="empty-state" wx:if="{{showNoResult}}">
+    <text class="empty-state-text">未找到符合条件的推荐结果，请调整筛选条件后重试</text>
+  </view>
+
+  <!-- ========== 底部对比浮出面板 ========== -->
+  <view class="compare-panel {{compareIds.length > 0 ? 'compare-panel-show' : ''}}" wx:if="{{compareIds.length > 0}}">
+    <view class="compare-panel-inner">
+      <view class="compare-panel-info">
+        <text class="compare-panel-text">已选 {{compareIds.length}}/3 所院校</text>
+      </view>
+      <button class="btn-accent compare-panel-btn" bindtap="onCompareStart">开始对比</button>
+      <view class="compare-panel-clear" bindtap="onCompareClear">清空</view>
+    </view>
+  </view>
+
+  <!-- ========== 对比弹窗 ========== -->
+  <view class="compare-modal" wx:if="{{showCompareModal}}">
+    <view class="compare-modal-mask" bindtap="onCompareModalClose"></view>
+    <view class="compare-modal-content">
+      <view class="compare-modal-header">
+        <text class="compare-modal-title">院校对比</text>
+        <text class="compare-modal-close" bindtap="onCompareModalClose">✕</text>
+      </view>
+      <scroll-view class="compare-modal-body" scroll-x="true" enhanced="true">
+        <view class="compare-table">
+          <!-- 对比表头 -->
+          <view class="compare-row compare-row-header">
+            <view class="compare-cell compare-cell-label">对比项</view>
+            <view class="compare-cell" wx:for="{{compareItems}}" wx:key="id" wx:for-item="ci">
+              <text class="compare-school-name">{{ci.universityName}}</text>
+            </view>
+          </view>
+          <!-- 对比行：层次 -->
+          <view class="compare-row">
+            <view class="compare-cell compare-cell-label">层次</view>
+            <view class="compare-cell" wx:for="{{compareItems}}" wx:key="id" wx:for-item="ci">{{ci.level}}</view>
+          </view>
+          <!-- 对比行：城市 -->
+          <view class="compare-row">
+            <view class="compare-cell compare-cell-label">城市</view>
+            <view class="compare-cell" wx:for="{{compareItems}}" wx:key="id" wx:for-item="ci">{{ci.city}}</view>
+          </view>
+          <!-- 对比行：省内排名 -->
+          <view class="compare-row">
+            <view class="compare-cell compare-cell-label">省内排名</view>
+            <view class="compare-cell" wx:for="{{compareItems}}" wx:key="id" wx:for-item="ci">{{ci.provinceRank || '-'}}</view>
+          </view>
+          <!-- 对比行：匹配类型 -->
+          <view class="compare-row">
+            <view class="compare-cell compare-cell-label">录取概率</view>
+            <view class="compare-cell" wx:for="{{compareItems}}" wx:key="id" wx:for-item="ci">
+              <text class="match-tag match-tag-{{ci.matchType}}" style="font-size: 22rpx; padding: 4rpx 12rpx;">{{ci.matchLabel}}</text>
+            </view>
+          </view>
+          <!-- 对比行：近三年最低分 -->
+          <view class="compare-row" wx:for="{{compareYearKeys}}" wx:key="*this" wx:for-item="year">
+            <view class="compare-cell compare-cell-label">{{year}}最低分</view>
+            <view class="compare-cell" wx:for="{{compareItems}}" wx:key="id" wx:for-item="ci">{{ci.scoreMap[year] || '-'}}</view>
+          </view>
+          <!-- 对比行：匹配专业数 -->
+          <view class="compare-row">
+            <view class="compare-cell compare-cell-label">匹配专业数</view>
+            <view class="compare-cell" wx:for="{{compareItems}}" wx:key="id" wx:for-item="ci">{{ci.majorCount}}个</view>
+          </view>
+          <!-- 对比行：官网 -->
+          <view class="compare-row">
+            <view class="compare-cell compare-cell-label">官网</view>
+            <view class="compare-cell" wx:for="{{compareItems}}" wx:key="id" wx:for-item="ci">
+              <text class="compare-link" bindtap="onCopyWebsite" data-url="{{ci.website}}">复制链接</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ========== 底部声明 ========== -->
+  <view class="disclaimer safe-bottom">
+    <text class="disclaimer-text">📊 数据来源：教育部全国高校名单（截至2024年6月）及各省教育考试院公开数据。</text>
+    <text class="disclaimer-text">🔍 录取分数/位次数据优先来源：各省教育考试院官网 > 阳光高考网(gaokao.chsi.com.cn) > 学校招生官网。</text>
+    <text class="disclaimer-text">⚠️ 重要提示：各省份录取分数和位次存在差异，请以您所在省份教育考试院官方公布的分省分专业数据为准。</text>
+    <text class="disclaimer-text">💡 建议：同时参考阳光高考网(https://gaokao.chsi.com.cn) 查询历年分省分专业录取数据。</text>
+    <text class="disclaimer-text">本工具仅供参考，最终填报请以各省教育考试院官方发布为准。如发现数据错误，欢迎反馈指正。</text>
+  </view>
+
+  <!-- ========== 搜索弹窗 ========== -->
+  <view class="search-modal" wx:if="{{showSearchModal}}">
+    <view class="search-modal-mask" bindtap="onSearchClose"></view>
+    <view class="search-modal-content">
+      <view class="search-modal-header">
+        <view class="search-modal-input-wrap">
+          <image class="search-modal-icon" src="/images/icon-search.png" mode="aspectFit" />
+          <input
+            class="search-modal-input"
+            placeholder="搜索院校或专业..."
+            placeholder-class="search-modal-placeholder"
+            value="{{searchKeyword}}"
+            bindinput="onSearchInput"
+            bindconfirm="onSearchConfirm"
+            focus="{{true}}"
+            confirm-type="search"
+          />
+        </view>
+        <text class="search-modal-cancel" bindtap="onSearchClose">取消</text>
+      </view>
+
+      <!-- 搜索分类Tab -->
+      <view class="search-tabs">
+        <view class="search-tab {{searchType === 'all' ? 'search-tab-active' : ''}}" data-type="all" bindtap="onSearchTabChange">全部</view>
+        <view class="search-tab {{searchType === 'university' ? 'search-tab-active' : ''}}" data-type="university" bindtap="onSearchTabChange">院校</view>
+        <view class="search-tab {{searchType === 'major' ? 'search-tab-active' : ''}}" data-type="major" bindtap="onSearchTabChange">专业</view>
+      </view>
+
+      <!-- 搜索结果 -->
+      <scroll-view class="search-results" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{searchKeyword}}">
+        <view class="search-result-item" wx:for="{{searchResults}}" wx:key="id">
+          <!-- 院校结果（可点击查看专业详情） -->
+          <view class="search-result-card search-result-uni-card" wx:if="{{item.type === 'university'}}" bindtap="onSearchUniTap" data-university-id="{{item.universityId}}">
+            <view class="search-result-name-row">
+              <text class="search-result-name">{{item.name}}</text>
+              <text class="search-result-type tag tag-primary">院校</text>
+            </view>
+            <view class="search-result-info">
+              <text class="search-result-city">{{item.province}} {{item.city}}</text>
+              <text class="search-result-level" wx:if="{{item.level}}">{{item.level}}</text>
+              <text class="search-result-features" wx:if="{{item.features}}">{{item.features}}</text>
+            </view>
+            <view class="search-result-score-preview" wx:if="{{item.min_scores && item.min_scores['2024']}}">
+              <text class="search-result-score-label">近年最低分：</text>
+              <text class="search-result-score-val">{{item.min_scores['2024'] || item.min_scores['2023'] || ''}}分</text>
+              <text class="search-result-hint">点击查看各专业分数 ▸</text>
+            </view>
+            <view class="search-result-website" wx:if="{{item.website}}" catchtap="onCopyWebsite" data-url="{{item.website}}">
+              <text class="search-result-website-label">招生办官网：</text>
+              <text class="search-result-website-link">{{item.website}}</text>
+              <text class="search-result-copy-btn">复制</text>
+            </view>
+          </view>
+
+          <!-- 专业结果 -->
+          <view class="search-result-card" wx:if="{{item.type === 'major'}}">
+            <view class="search-result-name-row">
+              <text class="search-result-name">{{item.name}}</text>
+              <text class="search-result-type tag tag-accent">专业</text>
+            </view>
+            <view class="search-result-info">
+              <text class="search-result-category">{{item.category}}</text>
+              <text class="search-result-subjects" wx:if="{{item.subjectsRequired}}">选科：{{item.subjectsRequired}}</text>
+            </view>
+            <text class="search-result-desc" wx:if="{{item.description}}">{{item.description}}</text>
+          </view>
+        </view>
+
+        <view class="search-empty" wx:if="{{searchNoResult}}">
+          <text class="search-empty-text">未找到相关结果</text>
+          <text class="search-empty-hint">请尝试其他关键词</text>
+        </view>
+      </scroll-view>
+
+      <!-- 搜索提示 -->
+      <view class="search-hint" wx:if="{{!searchKeyword}}">
+        <text class="search-hint-icon">🔍</text>
+        <text class="search-hint-text">输入院校名称、专业名称或关键词搜索</text>
+        <text class="search-hint-example">如：清华大学、计算机、人工智能</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 搜索大学专业详情弹窗 ========== -->
+  <view class="uni-major-modal" wx:if="{{showUniMajorModal}}">
+    <view class="uni-major-modal-mask" bindtap="onUniMajorModalClose"></view>
+    <view class="uni-major-modal-content">
+      <view class="uni-major-modal-header">
+        <view class="uni-major-modal-title-row">
+          <text class="uni-major-modal-title">{{uniMajorModalData.name}}</text>
+          <text class="uni-major-modal-close" bindtap="onUniMajorModalClose">✕</text>
+        </view>
+        <view class="uni-major-modal-meta">
+          <text class="uni-major-modal-city">{{uniMajorModalData.province}} {{uniMajorModalData.city}}</text>
+          <text class="uni-major-modal-level" wx:if="{{uniMajorModalData.level}}">{{uniMajorModalData.level}}</text>
+          <text class="uni-major-modal-double" wx:if="{{uniMajorModalData.is_double_first}}">双一流</text>
+        </view>
+        <view class="uni-major-modal-features" wx:if="{{uniMajorModalData.features}}">
+          <text class="uni-major-modal-features-text">{{uniMajorModalData.features}}</text>
+        </view>
+        <view class="uni-major-modal-website" wx:if="{{uniMajorModalData.website}}" catchtap="onCopyWebsite" data-url="{{uniMajorModalData.website}}">
+          <text class="uni-major-modal-website-label">招生办官网：</text>
+          <text class="uni-major-modal-website-link">{{uniMajorModalData.website}}</text>
+          <text class="uni-major-modal-copy-btn">复制</text>
+        </view>
+        <text class="uni-major-modal-count">共{{uniMajorModalData.majorCount}}个专业</text>
+      </view>
+      <scroll-view class="uni-major-modal-body" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="uni-major-modal-item" wx:for="{{allUniMajors}}" wx:key="majorId">
+          <!-- 彩蛋：南通大学智能制造专业卡片右上角 -->
+          <text class="easter-egg-tag" wx:if="{{showEasterEgg && item.majorName === '智能制造工程'}}">恭喜你发现了彩蛋 作者就是这个专业的</text>
+          <view class="uni-major-modal-item-header">
+            <text class="uni-major-modal-item-name">{{item.majorName}}</text>
+            <text class="uni-major-modal-item-category">{{item.majorCategory}}</text>
+            <text class="uni-major-modal-item-hot" wx:if="{{item.hot}}">热门</text>
+          </view>
+          <text class="uni-major-modal-item-subjects" wx:if="{{item.subjectsRequired}}">选科要求：{{item.subjectsRequired}}</text>
+
+          <!-- 专业分数排行 -->
+          <view class="uni-major-score-row">
+            <view class="uni-major-score-item">
+              <text class="uni-major-score-label">最低录取分</text>
+              <text class="uni-major-score-val">{{item.admissionScore}}分</text>
+            </view>
+            <view class="uni-major-score-item">
+              <text class="uni-major-score-label">省排位次</text>
+              <text class="uni-major-score-val">{{item.admissionRank || '-'}}</text>
+            </view>
+          </view>
+
+          <!-- 近三年专业分数 -->
+          <view class="uni-major-mini-history" wx:if="{{item.recentScores}}">
+            <view class="uni-mini-score-item" wx:for="{{item.recentScores}}" wx:key="year" wx:for-item="rs">
+              <text class="uni-mini-score-year">{{rs.year}}</text>
+              <text class="uni-mini-score-val">{{rs.score || '-'}}分</text>
+              <text class="uni-mini-score-rank">位{{rs.rank || '-'}}</text>
+            </view>
+          </view>
+
+          <view class="uni-major-salary-row" wx:if="{{item.salaryRange}}">
+            <text class="uni-major-salary-text">毕业薪资：{{item.salaryRange}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ========== 梯度设置弹窗（新增） ========== -->
+  <view class="gradient-settings-modal" wx:if="{{showGradientSettings}}">
+    <view class="gradient-settings-mask" bindtap="onGradientSettingsClose"></view>
+    <view class="gradient-settings-content">
+      <view class="gradient-settings-header">
+        <text class="gradient-settings-title">梯度概率设置</text>
+        <text class="gradient-settings-close" bindtap="onGradientSettingsClose">✕</text>
+      </view>
+      <view class="gradient-settings-body">
+        <text class="gradient-settings-hint">自定义冲/稳/保的概率区间（0-100%），设置后需重新推荐生效</text>
+
+        <!-- 冲 -->
+        <view class="gradient-setting-item">
+          <view class="gradient-setting-label gradient-label-chong">冲</view>
+          <input class="gradient-setting-input" type="digit" value="{{gradientConfig.chong.minProb}}" bindinput="onChongMinChange" />
+          <text class="gradient-setting-sep">~</text>
+          <input class="gradient-setting-input" type="digit" value="{{gradientConfig.chong.maxProb}}" bindinput="onChongMaxChange" />
+          <text class="gradient-setting-unit">%</text>
+        </view>
+
+        <!-- 稳 -->
+        <view class="gradient-setting-item">
+          <view class="gradient-setting-label gradient-label-wen">稳</view>
+          <input class="gradient-setting-input" type="digit" value="{{gradientConfig.wen.minProb}}" bindinput="onWenMinChange" />
+          <text class="gradient-setting-sep">~</text>
+          <input class="gradient-setting-input" type="digit" value="{{gradientConfig.wen.maxProb}}" bindinput="onWenMaxChange" />
+          <text class="gradient-setting-unit">%</text>
+        </view>
+
+        <!-- 保 -->
+        <view class="gradient-setting-item">
+          <view class="gradient-setting-label gradient-label-bao">保</view>
+          <input class="gradient-setting-input" type="digit" value="{{gradientConfig.bao.minProb}}" bindinput="onBaoMinChange" />
+          <text class="gradient-setting-sep">~</text>
+          <input class="gradient-setting-input" type="digit" value="{{gradientConfig.bao.maxProb}}" bindinput="onBaoMaxChange" />
+          <text class="gradient-setting-unit">%</text>
+        </view>
+      </view>
+      <view class="gradient-settings-footer">
+        <view class="gradient-reset-btn" bindtap="onGradientReset">恢复默认</view>
+        <view class="gradient-confirm-btn" bindtap="onGradientSettingsClose">确定</view>
+      </view>
+    </view>
+  </view>
+</view>

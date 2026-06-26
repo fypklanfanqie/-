@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "多元升学途径",
+  "usingComponents": {
+    "reward-modal": "/components/reward-modal/reward-modal"
+  }
+}

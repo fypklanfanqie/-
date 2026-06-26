@@ -1,0 +1,330 @@
+<!-- pages/mine/mine.wxml - "我的"页面模板 -->
+
+<view class="mine-page">
+
+  <!-- ==================== 用户信息区 ==================== -->
+  <view class="user-section">
+    <view class="user-card simple">
+      <image class="avatar" src="/images/avatar-default.png" mode="aspectFill" />
+      <view class="user-info">
+        <text class="simple-welcome">lanfanqie志愿网</text>
+        <text class="simple-sub">高考志愿填报助手</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 功能列表 ==================== -->
+  <view class="func-section">
+
+    <!-- 高考Q&A -->
+    <view class="func-item" bindtap="toggleQA">
+      <view class="func-left">
+        <text class="func-icon qa-icon">Q&A</text>
+        <text class="func-label">高考Q&A</text>
+      </view>
+      <text class="func-arrow {{showQA ? 'arrow-up' : ''}}">▾</text>
+    </view>
+
+    <!-- 高考Q&A展开区域 -->
+    <view class="qa-panel" wx:if="{{showQA}}">
+
+      <!-- 搜索框 -->
+      <view class="qa-search">
+        <input
+          class="qa-search-input"
+          placeholder="搜索问题..."
+          placeholder-class="qa-search-placeholder"
+          value="{{qaSearchKeyword}}"
+          bindinput="onQASearch"
+          confirm-type="search"
+        />
+      </view>
+
+      <!-- 分类标签 -->
+      <scroll-view class="qa-category-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="qa-category-list">
+          <view
+            class="qa-category-tag {{qaActiveCategory === '' ? 'category-active' : ''}}"
+            data-category=""
+            bindtap="onCategoryTap"
+          >全部</view>
+          <view
+            class="qa-category-tag {{qaActiveCategory === item ? 'category-active' : ''}}"
+            wx:for="{{qaCategories}}"
+            wx:key="*this"
+            data-category="{{item}}"
+            bindtap="onCategoryTap"
+          >{{item}}</view>
+        </view>
+      </scroll-view>
+
+      <!-- 手风琴问答列表 -->
+      <view class="qa-list">
+        <view class="qa-item" wx:for="{{filteredQA}}" wx:key="q">
+          <view class="qa-question" data-index="{{index}}" bindtap="onQAItemTap">
+            <text class="qa-q-text">{{item.q}}</text>
+            <text class="qa-arrow {{qaExpandedIndex === index ? 'arrow-up' : ''}}">▾</text>
+          </view>
+          <view class="qa-answer" wx:if="{{qaExpandedIndex === index}}">
+            <text class="qa-a-text">{{item.a}}</text>
+            <text class="qa-source">来源：{{item.source}}</text>
+          </view>
+        </view>
+        <view class="qa-empty" wx:if="{{filteredQA.length === 0}}">
+          <text class="qa-empty-text">没有找到相关问题</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 意见反馈 / 数据异常反馈 -->
+    <view class="func-item" bindtap="goToFeedback">
+      <view class="func-left">
+        <text class="func-icon feedback-icon">✉</text>
+        <text class="func-label">意见反馈/数据异常反馈</text>
+      </view>
+      <text class="func-arrow">▶</text>
+    </view>
+
+    <!-- 关于作者 -->
+    <view class="func-item" bindtap="goToAbout">
+      <view class="func-left">
+        <text class="func-icon about-icon">♥</text>
+        <text class="func-label">关于作者</text>
+      </view>
+      <text class="func-arrow">▶</text>
+    </view>
+
+    <!-- 管理后台（隐藏，adminMode为true时才显示） -->
+    <view class="func-item" wx:if="{{adminMode}}" bindtap="goToAdmin">
+      <view class="func-left">
+        <text class="func-icon admin-icon">⚙</text>
+        <text class="func-label">管理后台</text>
+      </view>
+      <text class="func-arrow">▶</text>
+    </view>
+
+  </view>
+
+  <!-- ==================== 关于作者子页面 ==================== -->
+  <view class="about-page" wx:if="{{currentSubPage === 'about'}}">
+
+    <view class="about-header">
+      <image
+        class="about-avatar"
+        src="/images/author-avatar.jpg"
+        mode="aspectFill"
+        bindtap="onAuthorAvatarTap"
+      />
+      <text class="about-name">五元一斤的烂番茄</text>
+      <text class="about-bio">热爱数码的二次元男大</text>
+    </view>
+
+    <view class="about-info-card card">
+      <view class="about-info-row">
+        <text class="info-label">所在大学</text>
+        <text class="info-value">南通大学</text>
+      </view>
+      <view class="about-info-row">
+        <text class="info-label">B站</text>
+        <text class="info-value">UID: 478982550</text>
+      </view>
+      <view class="about-info-row copy-row" bindtap="onCopyWechat">
+        <text class="info-label">微信号</text>
+        <text class="info-value wechat-value">fypkLfq061218</text>
+        <text class="copy-btn">复制</text>
+      </view>
+    </view>
+
+    <view class="about-note-card card">
+      <text class="about-note-text">如有商业合作、建议，甚至只是想聊天，都欢迎加微信交流。添加时请备注来意，感谢理解。</text>
+    </view>
+
+    <view class="about-signature-card card">
+      <text class="about-signature">"愿每一位考生都能奔赴理想的山海。"</text>
+    </view>
+
+    <!-- 赞赏按钮 -->
+    <view class="about-reward-btn" bindtap="onRewardTap">
+      <text class="reward-btn-text">赞赏作者</text>
+    </view>
+
+    <!-- 返回按钮 -->
+    <view class="about-back-btn" bindtap="goBackFromAbout">
+      <text class="back-btn-text">返回</text>
+    </view>
+  </view>
+
+  <!-- ==================== 意见反馈子页面 ==================== -->
+  <view class="feedback-page" wx:if="{{currentSubPage === 'feedback'}}">
+
+    <view class="feedback-header">
+      <text class="feedback-title">意见反馈 / 数据异常反馈</text>
+      <text class="feedback-back" bindtap="goBackFromFeedback">返回</text>
+    </view>
+
+    <view class="feedback-content card">
+      <text class="feedback-intro">感谢各位的理解，如果有什么意见或bug欢迎找开发者</text>
+
+      <view class="feedback-contact-card">
+        <text class="feedback-contact-label">开发者微信号</text>
+        <view class="feedback-wechat-row" bindtap="onCopyWechat">
+          <text class="feedback-wechat-id">fypkLfq061218</text>
+          <text class="feedback-copy-btn">点击复制</text>
+        </view>
+        <text class="feedback-contact-hint">添加时请备注来意，感谢理解</text>
+      </view>
+
+      <view class="feedback-note">
+        <text class="feedback-note-title">反馈类型</text>
+        <text class="feedback-note-item">• 院校数据错误或缺失</text>
+        <text class="feedback-note-item">• 专业分数/位次数据异常</text>
+        <text class="feedback-note-item">• 推荐结果不合理</text>
+        <text class="feedback-note-item">• 功能建议与意见</text>
+        <text class="feedback-note-item">• Bug 报告</text>
+        <text class="feedback-note-item">• 其他问题</text>
+      </view>
+    </view>
+
+    <view class="about-signature-card card">
+      <text class="about-signature">"您的反馈是产品进步的动力，感谢支持！"</text>
+    </view>
+
+    <view class="about-back-btn" bindtap="goBackFromFeedback">
+      <text class="back-btn-text">返回</text>
+    </view>
+  </view>
+
+  <!-- ==================== 管理后台子页面 ==================== -->
+  <view class="admin-page" wx:if="{{currentSubPage === 'admin'}}">
+
+    <view class="admin-header">
+      <text class="admin-title">管理后台</text>
+      <text class="admin-back" bindtap="goBackFromAdmin">返回</text>
+    </view>
+
+    <view class="admin-section card">
+      <text class="admin-section-title">数据更新</text>
+      <text class="admin-section-desc">上传JSON文件替换Supabase数据</text>
+      <view class="admin-btn-row">
+        <view class="admin-upload-btn" bindtap="onUploadJSON">
+          <text>选择JSON文件上传</text>
+        </view>
+      </view>
+      <text class="admin-status" wx:if="{{uploadStatus}}">{{uploadStatus}}</text>
+    </view>
+
+    <view class="admin-section card">
+      <text class="admin-section-title">野鸡大学黑名单管理</text>
+      <text class="admin-section-desc">当前共 {{fakeUniversityCount}} 所野鸡大学</text>
+      <view class="admin-btn-row">
+        <view class="admin-action-btn" bindtap="onViewFakeUniversities">
+          <text>查看黑名单</text>
+        </view>
+        <view class="admin-action-btn" bindtap="onUpdateFakeUniversities">
+          <text>更新黑名单</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="admin-section card">
+      <text class="admin-section-title">赞赏记录</text>
+      <view class="admin-btn-row">
+        <view class="admin-action-btn" bindtap="onViewRewardRecords">
+          <text>查看赞赏记录</text>
+        </view>
+      </view>
+      <view class="reward-record-list" wx:if="{{showRewardRecords && rewardRecords.length > 0}}">
+        <view class="reward-record-item" wx:for="{{rewardRecords}}" wx:key="id">
+          <text class="record-user">{{item.nickname || '匿名用户'}}</text>
+          <text class="record-amount">¥{{item.amount}}</text>
+          <text class="record-time">{{item.created_at}}</text>
+        </view>
+      </view>
+      <text class="admin-status" wx:if="{{showRewardRecords && rewardRecords.length === 0}}">暂无赞赏记录</text>
+    </view>
+
+  </view>
+
+  <!-- ==================== 管理员密码输入弹窗 ==================== -->
+  <view class="modal-overlay" wx:if="{{showAdminPasswordModal}}" bindtap="onCloseAdminPasswordModal">
+    <view class="login-modal admin-pwd-modal" catchtap="">
+      <text class="modal-title">管理员验证</text>
+
+      <input
+        class="email-input"
+        placeholder="请输入管理员密码"
+        placeholder-class="input-placeholder"
+        value="{{adminPasswordInput}}"
+        bindinput="onAdminPasswordInput"
+        bindconfirm="onAdminPasswordConfirm"
+        password="{{true}}"
+        focus="{{true}}"
+        cursor-spacing="100"
+        confirm-type="done"
+        adjust-position="{{true}}"
+        hold-keyboard="{{true}}"
+      />
+
+      <view class="email-btn-row">
+        <view class="btn-primary email-submit-btn" bindtap="onAdminPasswordConfirm">
+          <text>确认</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 赞赏弹窗（显示收款码） ==================== -->
+  <view class="modal-overlay" wx:if="{{showRewardModal}}" bindtap="onCloseRewardModal">
+    <view class="reward-modal" catchtap="">
+      <text class="reward-modal-title">赞赏作者</text>
+      <text class="reward-modal-desc">您的支持是作者持续更新的动力！</text>
+      <text class="reward-modal-desc">请使用微信扫码赞赏</text>
+
+      <!-- 微信收款码 -->
+      <view class="reward-qr-wrapper">
+        <image
+          class="reward-qr-image"
+          src="{{rewardQrUrl}}"
+          mode="aspectFit"
+          bindtap="onPreviewRewardQr"
+        />
+        <text class="reward-qr-tip">点击图片可放大查看</text>
+      </view>
+
+      <view class="reward-btn-row">
+        <view class="btn-accent reward-close-btn" bindtap="onCloseRewardModal">
+          <text>关闭</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 全屏图片预览 ==================== -->
+  <view class="full-image-overlay" wx:if="{{showFullImage}}" bindtap="onCloseFullImage">
+    <view class="full-image-close">✕</view>
+    <image
+      class="full-image-view"
+      src="{{rewardQrUrl}}"
+      mode="aspectFit"
+      catchtap=""
+    />
+    <text class="full-image-tip">点击空白处关闭</text>
+  </view>
+
+  <!-- ==================== 野鸡大学列表弹窗 ==================== -->
+  <view class="modal-overlay" wx:if="{{showFakeUniversityModal}}" bindtap="onCloseFakeUniversityModal">
+    <view class="fake-uni-modal" catchtap="">
+      <text class="modal-title">野鸡大学黑名单（{{fakeUniversityCount}}所）</text>
+      <scroll-view class="fake-uni-list" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="fake-uni-item" wx:for="{{fakeUniversityList}}" wx:key="*this">
+          <text class="fake-uni-index">{{index + 1}}.</text>
+          <text class="fake-uni-name">{{item}}</text>
+        </view>
+      </scroll-view>
+      <view class="fake-uni-close-btn" bindtap="onCloseFakeUniversityModal">
+        <text>关闭</text>
+      </view>
+    </view>
+  </view>
+
+</view>

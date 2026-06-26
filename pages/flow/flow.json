@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "志愿填报全流程",
+  "usingComponents": {
+    "reward-modal": "/components/reward-modal/reward-modal"
+  }
+}

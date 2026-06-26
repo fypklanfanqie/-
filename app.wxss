@@ -1,0 +1,626 @@
+/* app.wxss - lanfanqie志愿网 全局样式 */
+
+/* ========== 主题变量（CSS 变量，小程序基础库 2.11.0+ 支持） ========== */
+page {
+  --color-primary: #4A90E2;       /* 主题色：浅蓝 */
+  --color-primary-light: #6BA8E8; /* 主题色浅色 */
+  --color-primary-dark: #3A7BD5;  /* 主题色深色 */
+  --color-accent: #FF8C42;        /* 辅助色：暖橙 */
+  --color-accent-light: #FFA366;  /* 辅助色浅色 */
+  --color-bg: #F5F7FA;            /* 页面背景 */
+  --color-card: #FFFFFF;          /* 卡片背景 */
+  --color-text: #333333;          /* 主文字 */
+  --color-text-secondary: #666666;/* 次文字 */
+  --color-text-hint: #999999;     /* 提示文字 */
+  --color-border: #EEEEEE;        /* 边框 */
+  --color-success: #52C41A;       /* 成功色 */
+  --color-warning: #FAAD14;       /* 警告色 */
+  --color-danger: #FF4D4F;        /* 危险色 */
+  --radius-sm: 8rpx;             /* 小圆角 */
+  --radius-md: 16rpx;            /* 中圆角 */
+  --radius-lg: 24rpx;            /* 大圆角 */
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);    /* 轻阴影 */
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);   /* 中阴影 */
+  --shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);   /* 重阴影 */
+}
+
+/* ========== 基础重置 ========== */
+page {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+view, text, image, button, input, textarea, scroll-view {
+  box-sizing: border-box;
+}
+
+/* ========== 通用卡片样式 ========== */
+.card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin: 20rpx 24rpx;
+  padding: 28rpx 32rpx;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.card-hover {
+  opacity: 0.9;
+  transform: scale(0.99);
+  transition: all 0.2s ease;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 16rpx;
+}
+
+.card-desc {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* ========== 通用按钮样式 ========== */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  padding: 20rpx 48rpx;
+  border: none;
+  line-height: 1.5;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.btn-accent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  padding: 20rpx 48rpx;
+  border: none;
+  line-height: 1.5;
+}
+
+.btn-accent::after {
+  border: none;
+}
+
+.btn-accent:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 28rpx;
+  border: 2rpx solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 18rpx 40rpx;
+  line-height: 1.5;
+}
+
+.btn-outline::after {
+  border: none;
+}
+
+.btn-outline:active {
+  background-color: rgba(74, 144, 226, 0.08);
+}
+
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-size: 28rpx;
+  border-radius: var(--radius-md);
+  padding: 18rpx 40rpx;
+  border: 2rpx solid var(--color-border);
+  line-height: 1.5;
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+.btn-secondary:active {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.btn-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 28rpx;
+  padding: 12rpx 24rpx;
+  border: none;
+  line-height: 1.5;
+}
+
+.btn-text::after {
+  border: none;
+}
+
+/* ========== 通用布局 ========== */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* ========== 底部声明样式 ========== */
+.disclaimer {
+  padding: 32rpx 40rpx 60rpx;
+  text-align: center;
+}
+
+.disclaimer-text {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+  line-height: 1.8;
+}
+
+.disclaimer-link {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ========== 认证盾牌样式 ========== */
+.badge-verified {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #52C41A, #73D13D);
+  color: #FFFFFF;
+  font-size: 20rpx;
+  font-weight: 600;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  margin-left: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(82, 196, 26, 0.25);
+}
+
+.badge-verified-icon {
+  font-size: 20rpx;
+  margin-right: 4rpx;
+}
+
+/* ========== 底部声明样式增强 ========== */
+.disclaimer {
+  padding: 32rpx 40rpx 60rpx;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+/* ========== 通用渐变文字 ========== */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========== 分割线增强 ========== */
+.divider {
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, var(--color-border) 20%, var(--color-border) 80%, transparent);
+  margin: 24rpx 0;
+}
+
+/* ========== 标签样式 ========== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  margin-right: 12rpx;
+  margin-bottom: 8rpx;
+  transition: all 0.2s ease;
+}
+
+.tag:active {
+  transform: scale(0.95);
+}
+
+.tag-primary {
+  background-color: rgba(74, 144, 226, 0.1);
+  color: var(--color-primary);
+}
+
+.tag-accent {
+  background-color: rgba(255, 140, 66, 0.1);
+  color: var(--color-accent);
+}
+
+.tag-success {
+  background-color: rgba(82, 196, 26, 0.1);
+  color: var(--color-success);
+}
+
+/* ========== 分割线 ========== */
+.divider {
+  height: 1rpx;
+  background-color: var(--color-border);
+  margin: 24rpx 0;
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+  animation: fadeInUp 0.5s ease;
+}
+
+.empty-state-image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.6;
+  animation: float 3s ease-in-out infinite;
+}
+
+.empty-state-text {
+  font-size: 28rpx;
+  color: var(--color-text-hint);
+}
+
+/* ========== 安全区域底部填充 ========== */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ========== 全局动画关键帧 ========== */
+
+/* 淡入 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 淡入上移 */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 淡入下移 */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 缩放入场 */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 弹性缩放入场 */
+@keyframes bounceIn {
+  0% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 1; transform: scale(1.05); }
+  70% { transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* 从左滑入 */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40rpx); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* 从右滑入 */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40rpx); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* 脉冲呼吸 */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04); opacity: 0.9; }
+}
+
+/* 闪烁提示 */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* 骨架屏闪烁 */
+@keyframes skeletonLoading {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.4; }
+}
+
+/* 轻微摇晃 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4rpx); }
+  20%, 40%, 60%, 80% { transform: translateX(4rpx); }
+}
+
+/* 旋转 */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 浮动 */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+/* 心跳 */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.12); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+  70% { transform: scale(1); }
+}
+
+/* 水波纹 */
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* 进图条填充 */
+@keyframes progressFill {
+  from { width: 0; }
+}
+
+/* 弹出遮罩 */
+@keyframes maskIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 底部弹出 */
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* 顶部弹出 */
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* ========== 动画工具类 ========== */
+.anim-fadeIn {
+  animation: fadeIn 0.4s ease both;
+}
+
+.anim-fadeInUp {
+  animation: fadeInUp 0.5s ease both;
+}
+
+.anim-fadeInDown {
+  animation: fadeInDown 0.4s ease both;
+}
+
+.anim-scaleIn {
+  animation: scaleIn 0.35s ease both;
+}
+
+.anim-bounceIn {
+  animation: bounceIn 0.6s ease both;
+}
+
+.anim-slideInLeft {
+  animation: slideInLeft 0.4s ease both;
+}
+
+.anim-slideInRight {
+  animation: slideInRight 0.4s ease both;
+}
+
+.anim-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.anim-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.anim-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.anim-shake {
+  animation: shake 0.6s ease;
+}
+
+.anim-rotate {
+  animation: rotate 1s linear infinite;
+}
+
+/* 交错入场延迟 */
+.anim-delay-1 { animation-delay: 0.05s; }
+.anim-delay-2 { animation-delay: 0.1s; }
+.anim-delay-3 { animation-delay: 0.15s; }
+.anim-delay-4 { animation-delay: 0.2s; }
+.anim-delay-5 { animation-delay: 0.25s; }
+.anim-delay-6 { animation-delay: 0.3s; }
+.anim-delay-7 { animation-delay: 0.35s; }
+.anim-delay-8 { animation-delay: 0.4s; }
+
+/* 骨架屏 */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8rpx;
+}
+
+.skeleton-text {
+  height: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.skeleton-title {
+  height: 36rpx;
+  width: 60%;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+}
+
+.skeleton-card {
+  min-height: 200rpx;
+  border-radius: var(--radius-md);
+}
+
+/* 点击波纹效果 */
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 卡片入场动画序列 */
+.stagger-list > .card {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* ========== 交互动效增强 ========== */
+
+/* 按钮增强效果 */
+.btn-press {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-press:active {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+
+/* 卡片悬浮增强 */
+.card-elevate {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-elevate:active {
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+
+/* Tab 切换下划线动画 */
+.tab-underline {
+  position: relative;
+}
+
+.tab-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 4rpx;
+  background: var(--color-primary);
+  border-radius: 2rpx;
+  transition: width 0.3s ease;
+}
+
+.tab-underline.active::after {
+  width: 60%;
+}
+
+/* ========== 响应式适配 ========== */
+
+/* 小屏幕设备（如 iPhone SE） */
+@media (max-width: 350px) {
+  page {
+    font-size: 26rpx;
+  }
+  .card {
+    margin: 16rpx 16rpx;
+    padding: 20rpx 24rpx;
+  }
+  .btn-primary,
+  .btn-accent {
+    padding: 16rpx 32rpx;
+    font-size: 28rpx;
+  }
+}
+
+/* 大屏幕设备（如 iPad） */
+@media (min-width: 768px) {
+  .card {
+    max-width: 680rpx;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

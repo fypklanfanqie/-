@@ -1,0 +1,123 @@
+<!-- pages/pathway/pathway.wxml - 多元升学途径页面模板 -->
+
+<view class="pathway-page">
+
+  <!-- ====== 顶部标题区 ====== -->
+  <view class="header-section">
+    <text class="header-title">多元升学途径</text>
+    <text class="header-subtitle">8大类途径，总有一种适合你</text>
+  </view>
+
+  <!-- ====== 分类卡片列表 ====== -->
+  <view class="category-list">
+    <view
+      class="category-card card"
+      wx:for="{{categories}}"
+      wx:key="category"
+    >
+      <!-- 分类头部（点击展开/收起） -->
+      <view class="category-header" data-index="{{index}}" bindtap="toggleCategory">
+        <!-- 左侧图标 -->
+        <view class="category-icon-wrap" style="background-color: {{item.bgColor}};">
+          <text class="category-icon">{{item.icon}}</text>
+        </view>
+        <!-- 分类信息 -->
+        <view class="category-info">
+          <text class="category-name">{{item.category}}</text>
+          <text class="category-count">{{item.itemCount}}种途径</text>
+        </view>
+        <!-- 展开/收起箭头 -->
+        <text class="category-arrow {{expandedSet[index] ? 'arrow-up' : ''}}">▾</text>
+      </view>
+
+      <!-- 展开内容区域 -->
+      <view class="category-content {{expandedSet[index] ? 'content-expanded' : 'content-collapsed'}}">
+        <view class="pathway-list">
+          <!-- 每种途径 -->
+          <view
+            class="pathway-item"
+            wx:for="{{item.items}}"
+            wx:for-item="pathway"
+            wx:for-index="pIndex"
+            wx:key="name"
+          >
+            <!-- 途径名称 -->
+            <view class="pathway-name-row">
+              <view class="pathway-dot" style="background-color: {{item.color}};"></view>
+              <text class="pathway-name">{{pathway.name}}</text>
+            </view>
+
+            <!-- 简介 -->
+            <view class="pathway-section">
+              <text class="pathway-section-title">简介</text>
+              <text class="pathway-section-content">{{pathway.description}}</text>
+            </view>
+
+            <!-- 招生院校 -->
+            <view class="pathway-section">
+              <text class="pathway-section-title">招生院校</text>
+              <text class="pathway-section-content">{{pathway.target_universities}}</text>
+            </view>
+
+            <!-- 报考条件 -->
+            <view class="pathway-section">
+              <text class="pathway-section-title">报考条件</text>
+              <text class="pathway-section-content">{{pathway.conditions}}</text>
+            </view>
+
+            <!-- 录取方式/报考流程 -->
+            <view class="pathway-section">
+              <text class="pathway-section-title">报考流程</text>
+              <text class="pathway-section-content">{{pathway.application_process}}</text>
+            </view>
+
+            <!-- 适合人群 -->
+            <view class="pathway-section">
+              <text class="pathway-section-title">适合人群</text>
+              <text class="pathway-section-content pathway-suitable">{{pathway.suitable_for}}</text>
+            </view>
+
+            <!-- 官方查询链接 -->
+            <view class="pathway-links" wx:if="{{pathway.official_links && pathway.official_links.length > 0}}">
+              <text class="pathway-section-title">官方查询</text>
+              <view class="pathway-link-list">
+                <view
+                  class="pathway-link-item"
+                  wx:for="{{pathway.official_links}}"
+                  wx:for-item="link"
+                  wx:key="*this"
+                  data-url="{{link}}"
+                  bindtap="onGoOfficialLink"
+                >
+                  <text class="pathway-link-text">{{link}}</text>
+                  <text class="pathway-link-arrow">&rarr;</text>
+                </view>
+              </view>
+            </view>
+
+            <!-- 查看详情按钮（触发赞赏） -->
+            <view
+              class="pathway-detail-btn"
+              data-category-index="{{index}}"
+              data-item-index="{{pIndex}}"
+              bindtap="onViewDetail"
+            >
+              <text class="pathway-detail-btn-text">了解更多详情</text>
+            </view>
+
+            <!-- 途径间分割线 -->
+            <view class="pathway-divider" wx:if="{{pIndex < item.items.length - 1}}"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== 底部声明 ====== -->
+  <view class="disclaimer">
+    <text class="disclaimer-text">以上内容基于教育部阳光高考平台及各高校招生办官网公开发布信息，具体政策以当年官方最新文件为准。</text>
+  </view>
+
+  <!-- ====== 赞赏弹窗组件 ====== -->
+  <reward-modal show="{{showRewardModal}}" bind:close="onRewardClose"></reward-modal>
+</view>

@@ -1,0 +1,41 @@
+<!-- components/reward-modal/reward-modal.wxml - 赞赏弹窗组件模板 -->
+
+<!-- 遮罩层 -->
+<view class="reward-mask {{show ? 'show' : ''}}" wx:if="{{show}}" bindtap="onMaskTap">
+  <!-- 弹窗主体 -->
+  <view class="reward-modal" catchtap="">
+    <!-- 顶部图标区 -->
+    <view class="reward-header">
+      <text class="reward-icon">🙏</text>
+      <text class="reward-title">支持一下</text>
+    </view>
+
+    <!-- 内容描述 -->
+    <view class="reward-content">
+      <text class="reward-desc">本小程序完全免费使用，如果你觉得做得不错，可以给作者一些激励！</text>
+    </view>
+
+    <!-- 收款码图片 -->
+    <view class="reward-qr-wrapper">
+      <image
+        class="reward-qr-image"
+        src="{{qrUrl}}"
+        mode="aspectFit"
+        bindtap="onPreviewQr"
+      />
+      <text class="reward-qr-tip">长按或点击查看大图</text>
+    </view>
+
+    <!-- 按钮区 -->
+    <view class="reward-actions">
+      <!-- 主按钮：保存收款码 -->
+      <button class="reward-btn-primary" bindtap="onSaveQr">
+        已保存收款码，去微信扫码
+      </button>
+      <!-- 次按钮：关闭 -->
+      <button class="reward-btn-close" bindtap="onClose">
+        × 关闭，继续使用
+      </button>
+    </view>
+  </view>
+</view>

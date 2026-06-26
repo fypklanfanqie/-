@@ -1,0 +1,12 @@
+{
+  "name": "fetchUniversityList",
+  "version": "1.0.0",
+  "description": "从百度高考API获取全国本科院校列表",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "axios": "^1.6.0"
+  },
+  "author": "",
+  "license": "ISC"
+}

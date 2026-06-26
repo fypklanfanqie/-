@@ -1,0 +1,1243 @@
+/* pages/mine/mine.wxss - "我的"页面样式 */
+
+/* ========== 页面容器 ========== */
+.mine-page {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+}
+
+/* ========== 用户信息区 ========== */
+.user-section {
+  padding: 40rpx 24rpx 20rpx;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #4A90E2, #6BA8E8);
+  border-radius: var(--radius-lg);
+  padding: 40rpx 32rpx;
+  box-shadow: var(--shadow-md);
+}
+
+.user-card.not-logged:active {
+  opacity: 0.9;
+  transform: scale(0.99);
+}
+
+/* 头像 */
+.avatar-default,
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+}
+
+.avatar-default {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 用户信息文字 */
+.user-info-placeholder,
+.user-info {
+  margin-left: 28rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-hint {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.login-sub {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 8rpx;
+}
+
+.nickname {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.user-name-row {
+  display: flex;
+  align-items: center;
+}
+
+/* 登录类型标签 */
+.login-type-tag {
+  font-size: 20rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 16rpx;
+  margin-left: 12rpx;
+  color: #FFFFFF;
+}
+
+.tag-wechat {
+  background-color: rgba(7, 193, 96, 0.6);
+}
+
+.tag-email {
+  background-color: rgba(255, 140, 66, 0.6);
+}
+
+.phone {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 6rpx;
+}
+
+/* ========== 功能列表 ========== */
+.func-section {
+  margin: 20rpx 24rpx;
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.func-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.func-item:last-child {
+  border-bottom: none;
+}
+
+.func-item:active {
+  background-color: #F5F7FA;
+}
+
+.func-item-danger .func-label {
+  color: var(--color-danger);
+}
+
+.func-left {
+  display: flex;
+  align-items: center;
+}
+
+.func-icon {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.qa-icon {
+  background-color: rgba(74, 144, 226, 0.1);
+  color: #4A90E2;
+}
+
+.about-icon {
+  background-color: rgba(255, 140, 66, 0.1);
+  color: #FF8C42;
+}
+
+.admin-icon {
+  background-color: rgba(82, 196, 26, 0.1);
+  color: #52C41A;
+}
+
+.logout-icon {
+  background-color: rgba(255, 77, 79, 0.1);
+  color: #FF4D4F;
+}
+
+.func-label {
+  font-size: 30rpx;
+  color: var(--color-text);
+}
+
+.func-arrow {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  transition: transform 0.3s ease;
+}
+
+.func-arrow.arrow-up {
+  transform: rotate(180deg);
+}
+
+/* ========== 高考Q&A面板 ========== */
+.qa-panel {
+  background-color: #FAFBFC;
+  border-top: 1rpx solid var(--color-border);
+  padding: 20rpx 24rpx 24rpx;
+}
+
+/* 搜索框 */
+.qa-search {
+  margin-bottom: 16rpx;
+}
+
+.qa-search-input {
+  height: 72rpx;
+  background-color: #FFFFFF;
+  border-radius: var(--radius-md);
+  padding: 0 24rpx;
+  font-size: 26rpx;
+  border: 1rpx solid var(--color-border);
+}
+
+.qa-search-placeholder {
+  color: var(--color-text-hint);
+}
+
+/* 分类标签 */
+.qa-category-scroll {
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+}
+
+.qa-category-list {
+  display: flex;
+  padding: 4rpx 0;
+}
+
+.qa-category-tag {
+  display: inline-block;
+  font-size: 24rpx;
+  padding: 8rpx 24rpx;
+  border-radius: 28rpx;
+  margin-right: 16rpx;
+  background-color: #FFFFFF;
+  color: var(--color-text-secondary);
+  border: 1rpx solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.qa-category-tag.category-active {
+  background-color: #4A90E2;
+  color: #FFFFFF;
+  border-color: #4A90E2;
+}
+
+/* 问答列表 */
+.qa-list {
+  max-height: 800rpx;
+  overflow-y: auto;
+}
+
+.qa-item {
+  background-color: #FFFFFF;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  border: 1rpx solid var(--color-border);
+}
+
+.qa-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+}
+
+.qa-q-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text);
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.qa-arrow {
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.qa-arrow.arrow-up {
+  transform: rotate(180deg);
+}
+
+.qa-answer {
+  padding: 0 24rpx 24rpx;
+  border-top: 1rpx solid var(--color-border);
+}
+
+.qa-a-text {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  display: block;
+  margin-top: 16rpx;
+}
+
+.qa-source {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+  margin-top: 12rpx;
+  display: block;
+}
+
+.qa-empty {
+  padding: 60rpx 0;
+  text-align: center;
+}
+
+.qa-empty-text {
+  font-size: 26rpx;
+  color: var(--color-text-hint);
+}
+
+/* ========== 意见反馈子页面 ========== */
+.feedback-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+  overflow-y: auto;
+}
+
+.feedback-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40rpx 32rpx 20rpx;
+  background-color: #52C41A;
+}
+
+.feedback-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.feedback-back {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8rpx 24rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 20rpx;
+}
+
+.feedback-back:active {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.feedback-content {
+  margin: 24rpx;
+  padding: 32rpx;
+}
+
+.feedback-intro {
+  font-size: 28rpx;
+  color: var(--color-text);
+  line-height: 1.8;
+  text-align: center;
+  display: block;
+  margin-bottom: 32rpx;
+  padding: 20rpx 24rpx;
+  background-color: rgba(82, 196, 26, 0.08);
+  border-radius: 12rpx;
+}
+
+.feedback-contact-card {
+  text-align: center;
+  padding: 32rpx 20rpx;
+  margin-bottom: 24rpx;
+  background: linear-gradient(135deg, #F6FFED, #FCFFE6);
+  border-radius: 16rpx;
+  border: 2rpx solid rgba(82, 196, 26, 0.15);
+}
+
+.feedback-contact-label {
+  font-size: 26rpx;
+  color: var(--color-text-hint);
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.feedback-wechat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 16rpx;
+  background-color: #FFFFFF;
+  border-radius: 12rpx;
+  margin: 0 20rpx 12rpx;
+}
+
+.feedback-wechat-row:active {
+  background-color: #F5F5F5;
+}
+
+.feedback-wechat-id {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #52C41A;
+  letter-spacing: 2rpx;
+}
+
+.feedback-copy-btn {
+  font-size: 24rpx;
+  color: #4A90E2;
+  padding: 6rpx 20rpx;
+  border: 2rpx solid #4A90E2;
+  border-radius: 20rpx;
+}
+
+.feedback-contact-hint {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+}
+
+.feedback-note {
+  padding: 20rpx;
+}
+
+.feedback-note-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  display: block;
+  margin-bottom: 14rpx;
+}
+
+.feedback-note-item {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  display: block;
+  padding: 8rpx 0;
+  padding-left: 12rpx;
+}
+
+/* ========== 简洁版用户卡片 ========== */
+
+.simple-welcome {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.simple-sub {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 8rpx;
+}
+
+/* ========== 反馈图标 ========== */
+.feedback-icon {
+  background-color: rgba(82, 196, 26, 0.1);
+  color: #52C41A;
+}
+
+/* ========== 关于作者子页面 ========== */
+.about-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+  overflow-y: auto;
+}
+
+/* 渐变头部 */
+.about-header {
+  background: linear-gradient(135deg, #4A90E2, #7B68EE, #9B59B6);
+  padding: 80rpx 40rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-avatar {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(255, 255, 255, 0.6);
+  margin-bottom: 24rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.about-name {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8rpx;
+}
+
+.about-bio {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 信息卡片 */
+.about-info-card {
+  margin-top: -30rpx;
+}
+
+.about-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.about-info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: var(--color-text-hint);
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.copy-row:active {
+  background-color: #F5F7FA;
+}
+
+.wechat-value {
+  color: #4A90E2;
+}
+
+.copy-btn {
+  font-size: 24rpx;
+  color: #4A90E2;
+  padding: 4rpx 16rpx;
+  border: 1rpx solid #4A90E2;
+  border-radius: 16rpx;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+/* 附言卡片 */
+.about-note-card {
+  text-align: center;
+}
+
+.about-note-text {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+/* 个性签名 */
+.about-signature-card {
+  text-align: center;
+}
+
+.about-signature {
+  font-size: 28rpx;
+  color: #4A90E2;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* 赞赏按钮 */
+.about-reward-btn {
+  margin: 32rpx 60rpx;
+  padding: 28rpx;
+  background: linear-gradient(135deg, #FF8C42, #FFA366);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(255, 140, 66, 0.3);
+}
+
+.about-reward-btn:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.reward-btn-text {
+  font-size: 32rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* 返回按钮 */
+.about-back-btn {
+  margin: 0 60rpx 60rpx;
+  padding: 20rpx;
+  text-align: center;
+  border: 1rpx solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.about-back-btn:active {
+  background-color: #F5F7FA;
+}
+
+.back-btn-text {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+/* ========== 管理后台子页面 ========== */
+.admin-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+  overflow-y: auto;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40rpx 32rpx 20rpx;
+  background-color: #4A90E2;
+}
+
+.admin-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.admin-back {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8rpx 24rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 20rpx;
+}
+
+.admin-back:active {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.admin-section {
+  margin-top: 20rpx;
+}
+
+.admin-section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.admin-section-desc {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.admin-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.admin-upload-btn,
+.admin-action-btn {
+  padding: 16rpx 32rpx;
+  background: linear-gradient(135deg, #4A90E2, #3A7BD5);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  border-radius: var(--radius-sm);
+}
+
+.admin-upload-btn:active,
+.admin-action-btn:active {
+  opacity: 0.85;
+}
+
+.admin-status {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  margin-top: 16rpx;
+  display: block;
+}
+
+/* 赞赏记录列表 */
+.reward-record-list {
+  margin-top: 20rpx;
+}
+
+.reward-record-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.reward-record-item:last-child {
+  border-bottom: none;
+}
+
+.record-user {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--color-text);
+}
+
+.record-amount {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #FF8C42;
+  margin-right: 20rpx;
+}
+
+.record-time {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+}
+
+/* ========== 弹窗通用 ========== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-modal,
+.reward-modal,
+.fake-uni-modal {
+  width: 600rpx;
+  background-color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 48rpx 40rpx;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+  margin-bottom: 32rpx;
+  display: block;
+}
+
+/* 登录选项 */
+.login-option {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border: 1rpx solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 16rpx;
+}
+
+.login-option:active {
+  background-color: #F5F7FA;
+}
+
+.login-option-icon {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  font-size: 28rpx;
+}
+
+.wechat-icon {
+  background-color: rgba(7, 193, 96, 0.1);
+}
+
+.email-icon {
+  background-color: rgba(74, 144, 226, 0.1);
+}
+
+.login-option-text {
+  font-size: 30rpx;
+  color: var(--color-text);
+}
+
+.login-option-forgot {
+  text-align: center;
+  padding: 16rpx;
+  margin-top: 8rpx;
+}
+
+.forgot-text {
+  font-size: 26rpx;
+  color: #4A90E2;
+}
+
+/* 邮箱表单 */
+.email-form {
+  margin-bottom: 24rpx;
+}
+
+.email-input {
+  height: 88rpx;
+  background-color: #F5F7FA;
+  border-radius: var(--radius-md);
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.input-placeholder {
+  color: var(--color-text-hint);
+}
+
+.email-btn-row {
+  margin-top: 16rpx;
+}
+
+.email-submit-btn {
+  width: 100%;
+}
+
+.email-switch-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.email-switch,
+.email-forgot {
+  font-size: 24rpx;
+  color: #4A90E2;
+  padding: 8rpx;
+}
+
+/* 找回密码弹窗 */
+.forgot-desc {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: 24rpx;
+  display: block;
+  line-height: 1.6;
+}
+
+/* ========== 赞赏弹窗 ========== */
+.reward-modal-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.reward-modal-desc {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  text-align: center;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+/* 收款码容器 */
+.reward-qr-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20rpx 0;
+}
+
+.reward-qr-image {
+  width: 360rpx;
+  height: 360rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid #EEEEEE;
+}
+
+.reward-qr-tip {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 12rpx;
+}
+
+.reward-btn-row {
+  margin-top: 20rpx;
+}
+
+.reward-close-btn {
+  width: 100%;
+  padding: 20rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+/* ========== 全屏图片预览 ========== */
+.full-image-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.full-image-close {
+  position: absolute;
+  top: 60rpx;
+  right: 40rpx;
+  width: 60rpx;
+  height: 60rpx;
+  font-size: 40rpx;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.full-image-view {
+  width: 90vw;
+  height: 90vw;
+  max-height: 80vh;
+}
+
+.full-image-tip {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 24rpx;
+  margin-top: 30rpx;
+}
+
+/* ========== 野鸡大学列表弹窗 ========== */
+.fake-uni-modal {
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.fake-uni-list {
+  flex: 1;
+  max-height: 600rpx;
+}
+
+.fake-uni-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 8rpx;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.fake-uni-index {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  margin-right: 12rpx;
+  width: 60rpx;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.fake-uni-name {
+  font-size: 26rpx;
+  color: var(--color-danger);
+}
+
+.fake-uni-close-btn {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  text-align: center;
+  border: 1rpx solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.fake-uni-close-btn:active {
+  background-color: #F5F7FA;
+}
+
+/* ========== 管理员密码弹窗 ========== */
+.admin-pwd-modal {
+  /* 确保弹窗可以接收输入事件 */
+  pointer-events: auto;
+}
+
+.admin-pwd-modal .email-input {
+  /* 确保输入框可以点击和输入 */
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+  /* 增加输入框的点击区域 */
+  min-height: 88rpx;
+  line-height: 88rpx;
+}
+
+/* ========== 交互动画增强 ========== */
+
+/* 页面入场 */
+.mine-page {
+  animation: fadeIn 0.35s ease;
+}
+
+/* 用户卡片入场 */
+.user-card {
+  animation: fadeInDown 0.5s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.user-card:active {
+  transform: scale(0.99);
+  box-shadow: 0 6rpx 20rpx rgba(74, 144, 226, 0.3);
+}
+
+/* 头像浮动 */
+.avatar-default,
+.avatar {
+  transition: transform 0.3s ease;
+}
+
+.user-card:active .avatar-default,
+.user-card:active .avatar {
+  transform: scale(1.05);
+}
+
+/* 功能列表项入场动画 */
+.func-item {
+  animation: fadeInUp 0.35s ease both;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+.func-item:nth-child(1) { animation-delay: 0.1s; }
+.func-item:nth-child(2) { animation-delay: 0.15s; }
+.func-item:nth-child(3) { animation-delay: 0.2s; }
+.func-item:nth-child(4) { animation-delay: 0.25s; }
+.func-item:nth-child(5) { animation-delay: 0.3s; }
+
+.func-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transition: width 0.3s ease;
+}
+
+.func-item:active::after {
+  width: 100%;
+}
+
+/* 功能图标增强 */
+.func-icon {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.func-item:active .func-icon {
+  transform: scale(1.15);
+}
+
+/* QA分类标签增强 */
+.qa-category-tag {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.qa-category-tag:active {
+  transform: scale(0.94);
+}
+
+.qa-category-tag.category-active {
+  box-shadow: 0 4rpx 12rpx rgba(74, 144, 226, 0.3);
+  transform: translateY(-1rpx);
+}
+
+/* QA问答项入场 */
+.qa-item {
+  animation: fadeInUp 0.3s ease both;
+}
+
+.qa-item:nth-child(1) { animation-delay: 0.05s; }
+.qa-item:nth-child(2) { animation-delay: 0.1s; }
+.qa-item:nth-child(3) { animation-delay: 0.15s; }
+.qa-item:nth-child(4) { animation-delay: 0.2s; }
+
+/* QA面板展开动画 */
+.qa-panel {
+  animation: fadeIn 0.3s ease;
+}
+
+/* 子页面入场动画 */
+.feedback-page,
+.about-page,
+.admin-page {
+  animation: slideInRight 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 弹窗入场 */
+.modal-overlay {
+  animation: maskIn 0.25s ease;
+}
+
+.login-modal,
+.reward-modal,
+.fake-uni-modal {
+  animation: bounceIn 0.45s ease;
+}
+
+/* 关于页头部增强 */
+.about-header {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+  animation: rotate 20s linear infinite;
+}
+
+.about-avatar {
+  transition: transform 0.3s ease;
+}
+
+.about-avatar:active {
+  transform: scale(1.1);
+}
+
+/* 关于页信息行增强 */
+.about-info-row {
+  transition: background-color 0.15s ease;
+}
+
+.about-info-row:active {
+  background-color: #F5F7FA;
+}
+
+/* 赞赏按钮增强 */
+.about-reward-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.about-reward-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+
+.about-reward-btn:active::after {
+  width: 400rpx;
+  height: 400rpx;
+}
+
+/* 返回按钮增强 */
+.about-back-btn,
+.fake-uni-close-btn {
+  transition: all 0.2s ease;
+}
+
+/* 反馈页微信复制行增强 */
+.feedback-wechat-row {
+  transition: all 0.2s ease;
+}
+
+.feedback-wechat-row:active {
+  transform: scale(0.98);
+}
+
+/* 管理后台按钮增强 */
+.admin-upload-btn,
+.admin-action-btn {
+  transition: all 0.2s ease;
+}
+
+.admin-upload-btn:active,
+.admin-action-btn:active {
+  transform: translateY(-1rpx);
+}
+
+/* 赞赏收款码弹窗增强 */
+.reward-qr-image {
+  transition: transform 0.3s ease;
+}
+
+.reward-qr-image:active {
+  transform: scale(1.05);
+}
+
+/* 野鸡大学列表弹窗 - 列表项 */
+.fake-uni-item {
+  transition: background-color 0.15s ease;
+}
+
+.fake-uni-item:active {
+  background-color: #FFF2F0;
+}
+
+/* 设置项入口增强 */
+.settings-entry-block {
+  background: var(--color-card);
+  margin: 16rpx 24rpx;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.settings-entry-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid var(--color-border);
+  transition: background-color 0.15s ease;
+}
+
+.settings-entry-item:last-child {
+  border-bottom: none;
+}
+
+.settings-entry-item:active {
+  background-color: #F5F7FA;
+}

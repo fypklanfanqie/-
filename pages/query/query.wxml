@@ -1,0 +1,263 @@
+<!-- pages/query/query.wxml - 高考志愿查询页面模板 -->
+<view class="page-container">
+
+  <!-- ========== 页面标题 ========== -->
+  <view class="page-header">
+    <text class="page-title">高考志愿查询</text>
+    <text class="page-subtitle">查询2023-2025年真实录取数据</text>
+  </view>
+
+  <!-- ========== 查询类型选择 ========== -->
+  <view class="query-type-selector card">
+    <view class="query-type-title">查询类型</view>
+    <view class="query-type-options">
+      <view class="query-type-option {{queryType === 'major' ? 'active' : ''}}" data-type="major" bindtap="onQueryTypeChange">
+        <text class="option-icon">🎓</text>
+        <text class="option-text">专业分数线</text>
+        <text class="option-desc">查询具体专业的录取分数线</text>
+      </view>
+      <view class="query-type-option {{queryType === 'overall' ? 'active' : ''}}" data-type="overall" bindtap="onQueryTypeChange">
+        <text class="option-icon">🏫</text>
+        <text class="option-text">院校整体录取</text>
+        <text class="option-desc">查询院校整体录取情况</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 查询表单 ========== -->
+  <view class="query-form card">
+    <!-- 省份选择（必填） -->
+    <view class="form-item">
+      <text class="form-label required">省份</text>
+      <picker class="form-picker" mode="selector" range="{{provinceList}}" value="{{provinceIndex}}" bindchange="onProvinceChange">
+        <view class="picker-value {{province ? '' : 'placeholder'}}">
+          {{province || '请选择省份'}}
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 年份选择 -->
+    <view class="form-item">
+      <text class="form-label">年份</text>
+      <picker class="form-picker" mode="selector" range="{{yearList}}" value="{{yearIndex}}" bindchange="onYearChange">
+        <view class="picker-value {{year ? '' : 'placeholder'}}">
+          {{year || '全部年份'}}
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 院校名称 -->
+    <view class="form-item">
+      <text class="form-label">院校名称</text>
+      <input class="form-input" placeholder="输入院校名称（支持模糊查询）" value="{{university}}" bindinput="onUniversityInput" />
+    </view>
+
+    <!-- 专业名称 -->
+    <view class="form-item">
+      <text class="form-label">专业名称</text>
+      <input class="form-input" placeholder="输入专业名称（支持模糊查询）" value="{{major}}" bindinput="onMajorInput" />
+    </view>
+
+    <!-- 高级筛选 -->
+    <view class="advanced-toggle" bindtap="toggleAdvanced">
+      <text class="advanced-toggle-text">{{showAdvanced ? '收起高级筛选' : '展开高级筛选'}}</text>
+      <text class="advanced-toggle-arrow {{showAdvanced ? 'arrow-up' : 'arrow-down'}}">▾</text>
+    </view>
+
+    <view class="advanced-section" wx:if="{{showAdvanced}}">
+      <!-- 选科要求 -->
+      <view class="form-item advanced-item">
+        <text class="form-label">选科要求</text>
+        <input class="form-input" placeholder="如：物理、化学" value="{{subjectRequirement}}" bindinput="onSubjectInput" />
+      </view>
+
+      <!-- 批次 -->
+      <view class="form-item advanced-item">
+        <text class="form-label">批次</text>
+        <picker class="form-picker" mode="selector" range="{{batchList}}" value="{{batchIndex}}" bindchange="onBatchChange">
+          <view class="picker-value {{batch ? '' : 'placeholder'}}">
+            {{batch || '全部批次'}}
+            <text class="picker-arrow">▾</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 分数范围 -->
+      <view class="form-item advanced-item">
+        <text class="form-label">分数范围</text>
+        <view class="range-inputs">
+          <input class="form-input range-input" type="digit" placeholder="最低分" value="{{minScore}}" bindinput="onMinScoreInput" />
+          <text class="range-sep">~</text>
+          <input class="form-input range-input" type="digit" placeholder="最高分" value="{{maxScore}}" bindinput="onMaxScoreInput" />
+        </view>
+      </view>
+
+      <!-- 位次范围 -->
+      <view class="form-item advanced-item">
+        <text class="form-label">位次范围</text>
+        <view class="range-inputs">
+          <input class="form-input range-input" type="number" placeholder="最低位次" value="{{minRank}}" bindinput="onMinRankInput" />
+          <text class="range-sep">~</text>
+          <input class="form-input range-input" type="number" placeholder="最高位次" value="{{maxRank}}" bindinput="onMaxRankInput" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="form-actions">
+      <button class="btn-primary search-btn" bindtap="onSearch" loading="{{loading}}">
+        {{loading ? '查询中...' : '查询'}}
+      </button>
+      <button class="btn-secondary reset-btn" bindtap="onReset">重置</button>
+    </view>
+  </view>
+
+  <!-- ========== 查询结果 ========== -->
+  <view class="results-section" wx:if="{{hasSearched}}">
+    <!-- 结果统计 -->
+    <view class="results-header" wx:if="{{results.length > 0}}">
+      <text class="results-count">共找到 {{total}} 条记录</text>
+      <view class="sort-options">
+        <text class="sort-label">排序：</text>
+        <view class="sort-btn {{sortBy === 'minScore' && sortOrder === 'asc' ? 'sort-btn-active' : ''}}" data-field="minScore" data-order="asc" bindtap="onSortChange">分数↑</view>
+        <view class="sort-btn {{sortBy === 'minScore' && sortOrder === 'desc' ? 'sort-btn-active' : ''}}" data-field="minScore" data-order="desc" bindtap="onSortChange">分数↓</view>
+        <view class="sort-btn {{sortBy === 'minRank' && sortOrder === 'asc' ? 'sort-btn-active' : ''}}" data-field="minRank" data-order="asc" bindtap="onSortChange">位次↑</view>
+        <view class="sort-btn {{sortBy === 'minRank' && sortOrder === 'desc' ? 'sort-btn-active' : ''}}" data-field="minRank" data-order="desc" bindtap="onSortChange">位次↓</view>
+      </view>
+    </view>
+
+    <!-- 结果列表 -->
+    <view class="results-list" wx:if="{{results.length > 0}}">
+      <view class="result-card card" wx:for="{{results}}" wx:key="_id">
+        <!-- 院校和专业信息 -->
+        <view class="result-header">
+          <text class="result-university">{{item.university}}</text>
+          <text class="result-major">{{item.major}}</text>
+        </view>
+
+        <!-- 录取信息 -->
+        <view class="result-info">
+          <view class="info-item">
+            <text class="info-label">年份</text>
+            <text class="info-value">{{item.year}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">省份</text>
+            <text class="info-value">{{item.province}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">批次</text>
+            <text class="info-value">{{item.batch}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">选科要求</text>
+            <text class="info-value">{{item.subjectRequirement || '不限'}}</text>
+          </view>
+        </view>
+
+        <!-- 分数和位次 -->
+        <view class="result-scores">
+          <view class="score-item">
+            <text class="score-label">最低分</text>
+            <text class="score-value highlight">{{item.minScore}}</text>
+          </view>
+          <view class="score-item">
+            <text class="score-label">最低位次</text>
+            <text class="score-value">{{item.minRank}}</text>
+          </view>
+          <!-- 数据待补充标签 -->
+          <view class="incomplete-tag" wx:if="{{!item.isComplete || !item.minRank}}">
+            <text class="incomplete-text">数据待补充</text>
+          </view>
+        </view>
+
+        <!-- 数据来源 -->
+        <view class="result-source" wx:if="{{item.dataSource}}">
+          <text class="source-label">数据来源：</text>
+          <text class="source-value" bindtap="onCopyDataSource" data-source="{{item.dataSource}}">{{item.dataSource}}</text>
+          <text class="source-copy">复制</text>
+        </view>
+
+        <!-- 更新时间 -->
+        <view class="result-update" wx:if="{{item.updateTime}}">
+          <text class="update-label">更新时间：</text>
+          <text class="update-value">{{item.updateTime}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分页 -->
+    <view class="pagination" wx:if="{{totalPages > 1}}">
+      <button class="page-btn" disabled="{{page <= 1}}" bindtap="onPrevPage">上一页</button>
+      <text class="page-info">{{page}} / {{totalPages}}</text>
+      <button class="page-btn" disabled="{{page >= totalPages}}" bindtap="onNextPage">下一页</button>
+    </view>
+
+    <!-- 无结果提示 -->
+    <view class="empty-state" wx:if="{{results.length === 0}}">
+      <text class="empty-icon">📊</text>
+      <text class="empty-text">未找到符合条件的录取数据</text>
+      <text class="empty-hint">请尝试调整查询条件，或确认省份选择正确</text>
+    </view>
+  </view>
+
+  <!-- ========== 数据统计 ========== -->
+  <view class="stats-section card" wx:if="{{stats && !hasSearched}}">
+    <view class="stats-title">数据统计</view>
+    <view class="stats-info">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.total}}</text>
+        <text class="stat-label">总记录数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.provinceStats.length}}</text>
+        <text class="stat-label">覆盖省份</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.yearStats.length}}</text>
+        <text class="stat-label">数据年份</text>
+      </view>
+    </view>
+    <view class="stats-note">
+      <text class="note-text">数据来源：各省教育考试院官方公告及阳光高考网</text>
+      <text class="note-text">数据范围：2023-2025年真实录取数据</text>
+    </view>
+  </view>
+
+  <!-- ========== 使用说明 ========== -->
+  <view class="instructions card" wx:if="{{!hasSearched}}">
+    <view class="instructions-title">使用说明</view>
+    <view class="instructions-list">
+      <view class="instruction-item">
+        <text class="instruction-icon">1</text>
+        <text class="instruction-text">首先选择您所在的省份（必填）</text>
+      </view>
+      <view class="instruction-item">
+        <text class="instruction-icon">2</text>
+        <text class="instruction-text">可选择特定年份、院校或专业进行精确查询</text>
+      </view>
+      <view class="instruction-item">
+        <text class="instruction-icon">3</text>
+        <text class="instruction-text">支持按分数范围、位次范围进行筛选</text>
+      </view>
+      <view class="instruction-item">
+        <text class="instruction-icon">4</text>
+        <text class="instruction-text">查询结果可按分数或位次排序</text>
+      </view>
+    </view>
+    <view class="instructions-note">
+      <text class="note-text">⚠️ 重要提示：本系统仅提供真实数据的条件检索功能，不做冲/稳/保等推荐算法</text>
+      <text class="note-text">💡 建议：同时参考阳光高考网(https://gaokao.chsi.com.cn) 查询历年分省分专业录取数据</text>
+    </view>
+  </view>
+
+  <!-- ========== 底部声明 ========== -->
+  <view class="disclaimer safe-bottom">
+    <text class="disclaimer-text">📊 数据来源：各省教育考试院官方公告及阳光高考网</text>
+    <text class="disclaimer-text">🔍 录取分数/位次数据优先来源：各省教育考试院官网 > 阳光高考网(gaokao.chsi.com.cn) > 学校招生官网</text>
+    <text class="disclaimer-text">⚠️ 重要提示：各省份录取分数和位次存在差异，请以您所在省份教育考试院官方公布的分省分专业数据为准</text>
+    <text class="disclaimer-text">本工具仅供参考，最终填报请以各省教育考试院官方发布为准。如发现数据错误，欢迎反馈指正</text>
+  </view>
+</view>

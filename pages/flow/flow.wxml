@@ -1,0 +1,178 @@
+<!-- pages/flow/flow.wxml - 志愿填报全流程页面模板 -->
+
+<view class="flow-page">
+
+  <!-- ====== 顶部区域：省份选择 ====== -->
+  <view class="header-section">
+    <!-- 标题 -->
+    <view class="header-title-row">
+      <text class="header-title">2026高考志愿填报全流程</text>
+    </view>
+
+    <!-- 省份选择按钮 -->
+    <view class="province-selector" bindtap="togglePicker">
+      <view class="selector-content">
+        <text class="selector-label">选择省份</text>
+        <text class="selector-value {{currentProvince ? '' : 'placeholder'}}">
+          {{currentProvince ? currentProvince.name : '请选择你所在省份'}}
+        </text>
+      </view>
+      <text class="selector-arrow {{pickerVisible ? 'arrow-up' : ''}}">▾</text>
+    </view>
+  </view>
+
+  <!-- ====== 省份选择器下拉面板 ====== -->
+  <view class="picker-overlay" wx:if="{{pickerVisible}}" bindtap="closePicker">
+    <view class="picker-panel" catchtap="">
+      <!-- 搜索框 -->
+      <view class="picker-search">
+        <input
+          class="picker-search-input"
+          placeholder="搜索省份"
+          placeholder-class="picker-search-placeholder"
+          value="{{searchKeyword}}"
+          bindinput="onSearchInput"
+          confirm-type="search"
+        />
+      </view>
+
+      <!-- 省份列表 -->
+      <scroll-view class="picker-list" scroll-y enhanced show-scrollbar="{{false}}">
+        <view
+          class="picker-item {{selectedProvinceIndex === item.realIndex ? 'picker-item-active' : ''}}"
+          wx:for="{{filteredProvinces}}"
+          wx:key="code"
+          data-index="{{item.realIndex}}"
+          bindtap="onSelectProvince"
+        >
+          <!-- 特殊地区标注"中国" -->
+          <text class="picker-item-name">
+            {{item.isSpecial ? '中国' + item.name.replace('中国', '') : item.name}}
+          </text>
+          <text class="picker-item-tag" wx:if="{{item.isSpecial}}">中国</text>
+          <text class="picker-item-score" wx:if="{{item.total_score}}">{{item.total_score}}分</text>
+          <text class="picker-item-check" wx:if="{{selectedProvinceIndex === item.realIndex}}">✓</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ====== 空状态：未选择省份 ====== -->
+  <view class="empty-state" wx:if="{{!currentProvince}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">请先选择省份，查看该省志愿填报流程</text>
+    <text class="empty-hint">覆盖全国31省及港澳台地区</text>
+  </view>
+
+  <!-- ====== 已选择省份：展示时间轴和批次 ====== -->
+  <view class="content-section" wx:if="{{currentProvince}}">
+
+    <!-- 省份信息概览卡片 -->
+    <view class="province-info-card card">
+      <view class="info-header">
+        <text class="info-province-name">{{currentProvince.name}}</text>
+        <text class="info-score-tag">满分 {{currentProvince.total_score}}分</text>
+      </view>
+      <view class="info-actions" wx:if="{{currentProvince.official_url}}">
+        <text class="info-official-btn" data-url="{{currentProvince.official_url}}" bindtap="onGoOfficial">
+          官方网站
+        </text>
+      </view>
+    </view>
+
+    <!-- ====== 时间轴区域 ====== -->
+    <view class="section-title-row">
+      <view class="section-title-bar"></view>
+      <text class="section-title">关键时间节点</text>
+    </view>
+
+    <view class="timeline-container" wx:if="{{currentProvince.timeline.length > 0}}">
+      <view class="timeline-item" wx:for="{{currentProvince.timeline}}" wx:key="stage">
+        <!-- 时间轴竖线和圆点 -->
+        <view class="timeline-line-wrapper">
+          <view class="timeline-dot"></view>
+          <view class="timeline-line" wx:if="{{index < currentProvince.timeline.length - 1}}"></view>
+        </view>
+        <!-- 时间轴内容 -->
+        <view class="timeline-content">
+          <text class="timeline-stage">{{item.stage}}</text>
+          <text class="timeline-date">{{item.date}}</text>
+          <text class="timeline-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== 批次卡片区域 ====== -->
+    <view class="section-title-row">
+      <view class="section-title-bar"></view>
+      <text class="section-title">志愿批次详情</text>
+    </view>
+
+    <view class="batch-list" wx:if="{{currentProvince.batches.length > 0}}">
+      <view
+        class="batch-card card"
+        wx:for="{{currentProvince.batches}}"
+        wx:key="name"
+        data-index="{{index}}"
+        bindtap="onBatchTap"
+      >
+        <!-- 批次名称 -->
+        <view class="batch-header">
+          <text class="batch-index">{{index + 1}}</text>
+          <text class="batch-name">{{item.name}}</text>
+        </view>
+
+        <!-- 时间 -->
+        <view class="batch-info-row">
+          <text class="batch-info-icon">📅</text>
+          <text class="batch-info-label">填报时间</text>
+          <text class="batch-info-value">{{item.time}}</text>
+        </view>
+
+        <!-- 志愿数量 -->
+        <view class="batch-info-row">
+          <text class="batch-info-icon">📝</text>
+          <text class="batch-info-label">志愿数量</text>
+          <text class="batch-info-value">{{item.count}}</text>
+        </view>
+
+        <!-- 注意事项 -->
+        <view class="batch-notes" wx:if="{{batchNotes[index] && batchNotes[index].length > 0}}">
+          <view class="batch-notes-title">
+            <text class="batch-notes-icon">⚠</text>
+            <text>注意事项</text>
+          </view>
+          <view class="batch-note-item" wx:for="{{batchNotes[index]}}" wx:for-item="note" wx:key="*this">
+            <text class="batch-note-dot">•</text>
+            <text class="batch-note-text">{{note}}</text>
+          </view>
+        </view>
+
+        <!-- 官方图解入口 -->
+        <view
+          class="batch-official"
+          wx:if="{{currentProvince.official_url}}"
+          data-code="{{currentProvince.code}}"
+          bindtap="onViewOfficialImage"
+        >
+          <text class="batch-official-icon">🔗</text>
+          <text class="batch-official-text">查看官方图解/流程</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 无批次数据提示 -->
+    <view class="empty-batch" wx:if="{{currentProvince.batches.length === 0}}">
+      <text class="empty-batch-text">该地区暂无2026年志愿填报批次数据</text>
+      <text class="empty-batch-hint">请关注当地教育考试院官方通知</text>
+    </view>
+  </view>
+
+  <!-- ====== 底部声明 ====== -->
+  <view class="disclaimer">
+    <text class="disclaimer-text">以上信息整理自各省教育考试院2026年公开发布的招生工作规定，仅供参考。</text>
+  </view>
+
+  <!-- ====== 赞赏弹窗组件 ====== -->
+  <reward-modal show="{{showRewardModal}}" bind:close="onRewardClose"></reward-modal>
+</view>

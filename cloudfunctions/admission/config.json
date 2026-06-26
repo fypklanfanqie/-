@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "openapi": []
+  },
+  "env": "lanfanqie-d8go1l51d56f44d20",
+  "timeout": 60,
+  "memorySize": 256
+}

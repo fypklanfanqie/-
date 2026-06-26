@@ -1,0 +1,51 @@
+# 依赖目录
+node_modules/
+
+# 云函数依赖
+cloudfunctions/*/node_modules/
+
+# 日志文件
+*.log
+npm-debug.log*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 编辑器配置
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 微信开发者工具
+.project.config.json
+project.private.config.json
+
+# 临时文件
+*.tmp
+*.temp
+*.bak
+
+# 敏感信息
+# 注意：不要提交包含敏感信息的文件
+# 例如：包含API密钥、数据库密码等的文件
+
+# 测试覆盖率
+coverage/
+
+# 构建产物
+dist/
+build/
+
+# 调试文件
+*.debug
+
+# 微信小程序本地存储
+wx.getLocalStorage/
+wx.getStorageSync/

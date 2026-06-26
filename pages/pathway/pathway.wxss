@@ -1,0 +1,405 @@
+/* pages/pathway/pathway.wxss - 多元升学途径页面样式 */
+
+/* ========== 页面容器 ========== */
+.pathway-page {
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: var(--color-bg);
+}
+
+/* ========== 顶部标题区 ========== */
+.header-section {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  padding: 36rpx 32rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+  margin-bottom: 8rpx;
+}
+
+.header-subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ========== 分类卡片列表 ========== */
+.category-list {
+  padding: 16rpx 0;
+}
+
+.category-card {
+  margin: 16rpx 24rpx;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* 分类头部 */
+.category-header {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 28rpx;
+  transition: background-color 0.15s ease;
+}
+
+.category-header:active {
+  background-color: #FAFAFA;
+}
+
+.category-icon-wrap {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.category-icon {
+  font-size: 36rpx;
+}
+
+.category-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.category-count {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  margin-top: 4rpx;
+}
+
+.category-arrow {
+  font-size: 28rpx;
+  color: var(--color-text-hint);
+  transition: transform 0.3s ease;
+  padding: 8rpx;
+}
+
+.category-arrow.arrow-up {
+  transform: rotate(180deg);
+}
+
+/* ========== 展开内容区域 ========== */
+.category-content {
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease;
+}
+
+.category-content.content-collapsed {
+  max-height: 0;
+  opacity: 0;
+}
+
+.category-content.content-expanded {
+  max-height: 5000rpx;
+  opacity: 1;
+}
+
+.pathway-list {
+  padding: 0 28rpx 24rpx;
+}
+
+/* ========== 途径项目 ========== */
+.pathway-item {
+  padding: 8rpx 0;
+}
+
+.pathway-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.pathway-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.pathway-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* 途径详情区块 */
+.pathway-section {
+  margin-bottom: 16rpx;
+}
+
+.pathway-section-title {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 6rpx;
+  padding-left: 4rpx;
+}
+
+.pathway-section-content {
+  display: block;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  padding-left: 4rpx;
+}
+
+/* 适合人群高亮 */
+.pathway-suitable {
+  color: var(--color-accent);
+  font-weight: 500;
+  background-color: rgba(255, 140, 66, 0.06);
+  padding: 12rpx 16rpx;
+  border-radius: 8rpx;
+  border-left: 4rpx solid var(--color-accent);
+}
+
+/* 官方链接 */
+.pathway-links {
+  margin-bottom: 16rpx;
+}
+
+.pathway-link-list {
+  margin-top: 8rpx;
+}
+
+.pathway-link-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 16rpx;
+  background-color: #F5F7FA;
+  border-radius: 8rpx;
+  margin-bottom: 8rpx;
+  transition: background-color 0.15s ease;
+}
+
+.pathway-link-item:active {
+  background-color: #EEF1F5;
+}
+
+.pathway-link-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: var(--color-primary);
+  word-break: break-all;
+}
+
+.pathway-link-arrow {
+  font-size: 24rpx;
+  color: var(--color-primary);
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+/* 了解更多按钮 */
+.pathway-detail-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 0;
+  margin-top: 8rpx;
+  border-top: 1rpx solid var(--color-border);
+}
+
+.pathway-detail-btn-text {
+  font-size: 26rpx;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* 途径间分割线 */
+.pathway-divider {
+  height: 1rpx;
+  background-color: var(--color-border);
+  margin: 20rpx 0;
+}
+
+/* ========== 交互动画增强 ========== */
+
+/* 页面入场 */
+.pathway-page {
+  animation: fadeIn 0.4s ease;
+}
+
+/* 头部标题动画 */
+.header-title {
+  animation: slideInLeft 0.5s ease;
+}
+
+.header-subtitle {
+  animation: fadeIn 0.6s ease 0.2s both;
+}
+
+/* 分类卡片入场 - 手风琴效果 */
+.category-card {
+  animation: fadeInUp 0.45s ease both;
+  transition: box-shadow 0.25s ease;
+}
+
+.category-card:nth-child(1) { animation-delay: 0.08s; }
+.category-card:nth-child(2) { animation-delay: 0.14s; }
+.category-card:nth-child(3) { animation-delay: 0.2s; }
+.category-card:nth-child(4) { animation-delay: 0.26s; }
+.category-card:nth-child(5) { animation-delay: 0.32s; }
+.category-card:nth-child(6) { animation-delay: 0.38s; }
+
+.category-card:active {
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 分类头部悬浮效果增强 */
+.category-header {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.category-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.category-card.expanded .category-header::after {
+  transform: scaleX(1);
+}
+
+/* 图标容器增强 */
+.category-icon-wrap {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.category-card.expanded .category-icon-wrap {
+  transform: scale(1.1);
+}
+
+/* 分类展开内容动画 */
+.category-content {
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              opacity 0.35s ease,
+              padding 0.3s ease;
+}
+
+.category-content.content-collapsed {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.category-content.content-expanded {
+  max-height: 5000rpx;
+  opacity: 1;
+}
+
+/* 途径项目入场动画 */
+.pathway-item {
+  animation: fadeInUp 0.35s ease both;
+}
+
+.pathway-item:nth-child(1) { animation-delay: 0.05s; }
+.pathway-item:nth-child(2) { animation-delay: 0.1s; }
+.pathway-item:nth-child(3) { animation-delay: 0.15s; }
+.pathway-item:nth-child(4) { animation-delay: 0.2s; }
+.pathway-item:nth-child(5) { animation-delay: 0.25s; }
+
+/* 途径名称增强 */
+.pathway-name-row {
+  transition: transform 0.2s ease;
+}
+
+.pathway-item:active .pathway-name-row {
+  transform: translateX(4rpx);
+}
+
+/* 途径圆点脉冲 */
+.pathway-dot {
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+/* 适合人群区域增强 */
+.pathway-suitable {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pathway-suitable:active {
+  transform: scale(0.99);
+}
+
+/* 官方链接项增强 */
+.pathway-link-item {
+  transition: all 0.2s ease;
+}
+
+.pathway-link-item:active {
+  transform: translateX(4rpx);
+  background-color: #E8EDF5;
+}
+
+/* 了解更多按钮增强 */
+.pathway-detail-btn {
+  transition: all 0.2s ease;
+}
+
+.pathway-detail-btn:active {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+/* ========== 响应式适配 ========== */
+
+/* 小屏幕 */
+@media (max-width: 350px) {
+  .header-title {
+    font-size: 36rpx;
+  }
+
+  .category-card {
+    margin: 12rpx 16rpx;
+  }
+
+  .category-header {
+    padding: 20rpx 20rpx;
+  }
+
+  .pathway-list {
+    padding: 0 20rpx 16rpx;
+  }
+
+  .category-icon-wrap {
+    width: 60rpx;
+    height: 60rpx;
+  }
+}
+
+/* 大屏幕 */
+@media (min-width: 768px) {
+  .category-card {
+    max-width: 680rpx;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

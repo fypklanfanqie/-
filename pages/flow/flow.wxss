@@ -1,0 +1,675 @@
+/* pages/flow/flow.wxss - 志愿填报全流程页面样式 */
+
+/* ========== 页面容器 ========== */
+.flow-page {
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: var(--color-bg);
+}
+
+/* ========== 顶部区域 ========== */
+.header-section {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  padding: 32rpx 32rpx 40rpx;
+}
+
+.header-title-row {
+  margin-bottom: 24rpx;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+}
+
+/* ========== 省份选择器按钮 ========== */
+.province-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  transition: background-color 0.2s ease;
+}
+
+.province-selector:active {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.selector-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.selector-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.selector-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.selector-value.placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
+}
+
+.selector-arrow {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+  transition: transform 0.3s ease;
+}
+
+.selector-arrow.arrow-up {
+  transform: rotate(180deg);
+}
+
+/* ========== 省份选择器下拉面板 ========== */
+.picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.picker-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  max-height: 80vh;
+  background-color: #FFFFFF;
+  border-radius: 0 0 24rpx 24rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: slideDown 0.25s ease;
+  z-index: 101;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20rpx);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 搜索框 */
+.picker-search {
+  padding: 24rpx 28rpx 16rpx;
+}
+
+.picker-search-input {
+  height: 72rpx;
+  background-color: #F5F7FA;
+  border-radius: 36rpx;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  color: var(--color-text);
+}
+
+.picker-search-placeholder {
+  color: var(--color-text-hint);
+}
+
+/* 省份列表 */
+.picker-list {
+  max-height: 65vh;
+  padding: 0 16rpx 24rpx;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 20rpx;
+  border-radius: 12rpx;
+  transition: background-color 0.15s ease;
+}
+
+.picker-item:active {
+  background-color: #F5F7FA;
+}
+
+.picker-item-active {
+  background-color: rgba(74, 144, 226, 0.08);
+}
+
+.picker-item-name {
+  font-size: 30rpx;
+  color: var(--color-text);
+  font-weight: 500;
+  flex: 1;
+}
+
+.picker-item-active .picker-item-name {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.picker-item-tag {
+  font-size: 20rpx;
+  color: var(--color-accent);
+  background-color: rgba(255, 140, 66, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-left: 12rpx;
+}
+
+.picker-item-score {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  margin-left: 12rpx;
+}
+
+.picker-item-check {
+  font-size: 28rpx;
+  color: var(--color-primary);
+  margin-left: 16rpx;
+  font-weight: 700;
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+}
+
+/* ========== 内容区域 ========== */
+.content-section {
+  padding: 0 0 20rpx;
+}
+
+/* ========== 省份信息卡片 ========== */
+.province-info-card {
+  margin-top: 20rpx;
+  border-left: 6rpx solid var(--color-primary);
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.info-province-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.info-score-tag {
+  font-size: 22rpx;
+  color: var(--color-primary);
+  background-color: rgba(74, 144, 226, 0.1);
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+
+.info-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.info-official-btn {
+  font-size: 24rpx;
+  color: var(--color-primary);
+  padding: 8rpx 16rpx;
+}
+
+/* ========== 区域标题 ========== */
+.section-title-row {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 28rpx 12rpx;
+}
+
+.section-title-bar {
+  width: 6rpx;
+  height: 28rpx;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-accent));
+  border-radius: 3rpx;
+  margin-right: 12rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ========== 时间轴 ========== */
+.timeline-container {
+  padding: 16rpx 28rpx 8rpx;
+}
+
+.timeline-item {
+  display: flex;
+  padding-bottom: 0;
+  position: relative;
+}
+
+.timeline-line-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 40rpx;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+
+.timeline-dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  flex-shrink: 0;
+  margin-top: 8rpx;
+  box-shadow: 0 0 0 6rpx rgba(74, 144, 226, 0.15);
+}
+
+.timeline-line {
+  width: 3rpx;
+  flex: 1;
+  background-color: rgba(74, 144, 226, 0.2);
+  min-height: 48rpx;
+}
+
+.timeline-content {
+  flex: 1;
+  background-color: var(--color-card);
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-stage {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.timeline-date {
+  font-size: 26rpx;
+  color: var(--color-primary);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.timeline-desc {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  display: block;
+}
+
+/* ========== 批次卡片列表 ========== */
+.batch-list {
+  padding: 8rpx 0;
+}
+
+.batch-card {
+  margin: 12rpx 24rpx;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.batch-card:active {
+  transform: scale(0.99);
+}
+
+/* 批次头部 */
+.batch-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.batch-index {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #FFFFFF;
+  font-size: 22rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.batch-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* 批次信息行 */
+.batch-info-row {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.batch-info-icon {
+  font-size: 26rpx;
+  margin-right: 8rpx;
+}
+
+.batch-info-label {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.batch-info-value {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+/* 注意事项区域 */
+.batch-notes {
+  margin-top: 16rpx;
+  padding: 16rpx 20rpx;
+  background-color: #FFF8F0;
+  border-radius: 12rpx;
+  border-left: 4rpx solid var(--color-accent);
+}
+
+.batch-notes-title {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 8rpx;
+}
+
+.batch-notes-icon {
+  margin-right: 6rpx;
+}
+
+.batch-note-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 4rpx 0;
+}
+
+.batch-note-dot {
+  font-size: 24rpx;
+  color: var(--color-accent);
+  margin-right: 10rpx;
+  line-height: 1.6;
+}
+
+.batch-note-text {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* 官方图解入口 */
+.batch-official {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16rpx;
+  padding: 16rpx 0;
+  border-top: 1rpx solid var(--color-border);
+}
+
+.batch-official-icon {
+  font-size: 26rpx;
+  margin-right: 8rpx;
+}
+
+.batch-official-text {
+  font-size: 26rpx;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.batch-official-arrow {
+  font-size: 26rpx;
+  color: var(--color-primary);
+  margin-left: 8rpx;
+}
+
+/* 无批次数据 */
+.empty-batch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx;
+}
+
+.empty-batch-text {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: 8rpx;
+}
+
+.empty-batch-hint {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+}
+
+/* ========== 交互动画增强 ========== */
+
+/* 页面入场 */
+.flow-page {
+  animation: fadeIn 0.4s ease;
+}
+
+/* 头部区域动画 */
+.header-section {
+  animation: fadeInDown 0.5s ease;
+}
+
+.header-title {
+  animation: slideInLeft 0.5s ease;
+}
+
+/* 省份选择器增强 */
+.province-selector {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10rpx);
+}
+
+.province-selector::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16rpx;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.province-selector:active::after {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* 省份信息卡片入场 */
+.province-info-card {
+  animation: fadeInUp 0.45s ease both;
+}
+
+/* 时间轴动画 */
+.timeline-item {
+  animation: fadeInUp 0.4s ease both;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.1s; }
+.timeline-item:nth-child(2) { animation-delay: 0.15s; }
+.timeline-item:nth-child(3) { animation-delay: 0.2s; }
+.timeline-item:nth-child(4) { animation-delay: 0.25s; }
+.timeline-item:nth-child(5) { animation-delay: 0.3s; }
+.timeline-item:nth-child(6) { animation-delay: 0.35s; }
+.timeline-item:nth-child(7) { animation-delay: 0.4s; }
+
+/* 时间轴节点脉冲 */
+.timeline-dot {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* 时间轴内容卡片悬浮 */
+.timeline-content {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.timeline-content:active {
+  transform: scale(0.99);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 批次卡片入场 */
+.batch-card {
+  animation: fadeInUp 0.4s ease both;
+}
+
+.batch-card:nth-child(1) { animation-delay: 0.1s; }
+.batch-card:nth-child(2) { animation-delay: 0.15s; }
+.batch-card:nth-child(3) { animation-delay: 0.2s; }
+.batch-card:nth-child(4) { animation-delay: 0.25s; }
+.batch-card:nth-child(5) { animation-delay: 0.3s; }
+
+/* 批次索引图标旋转 */
+.batch-index {
+  transition: transform 0.3s ease;
+}
+
+.batch-card:active .batch-index {
+  transform: rotate(10deg) scale(1.1);
+}
+
+/* 省份选择列表项动画 */
+.picker-item {
+  transition: all 0.2s ease;
+}
+
+.picker-item:active {
+  transform: scale(0.98);
+  background-color: #F0F4FA;
+}
+
+/* 搜索框聚焦效果 */
+.picker-search-input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.picker-search-input:focus {
+  border: 2rpx solid var(--color-primary);
+  box-shadow: 0 0 0 6rpx rgba(74, 144, 226, 0.08);
+}
+
+/* 区域标题动画 */
+.section-title-bar {
+  animation: fadeInLeft 0.4s ease;
+}
+
+/* 批次注意事项区域增强 */
+.batch-notes {
+  transition: transform 0.2s ease;
+}
+
+.batch-notes:active {
+  transform: scale(0.99);
+}
+
+/* 官方图解入口增强 */
+.batch-official {
+  transition: background-color 0.2s ease;
+}
+
+.batch-official:active {
+  background-color: rgba(74, 144, 226, 0.05);
+}
+
+/* 空状态入场 */
+.empty-state {
+  animation: fadeInUp 0.5s ease;
+}
+
+/* ========== 响应式适配 ========== */
+
+/* 小屏幕 */
+@media (max-width: 350px) {
+  .header-title {
+    font-size: 32rpx;
+  }
+
+  .batch-card {
+    margin: 8rpx 16rpx;
+    padding: 20rpx 24rpx;
+  }
+
+  .batch-name {
+    font-size: 28rpx;
+  }
+
+  .timeline-content {
+    padding: 16rpx 20rpx;
+  }
+}
+
+/* 大屏幕 */
+@media (min-width: 768px) {
+  .content-section {
+    max-width: 680rpx;
+    margin: 0 auto;
+  }
+
+  .province-info-card {
+    max-width: 680rpx;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
