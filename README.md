@@ -231,7 +231,8 @@ lanfanqie-volunteer/
 
 1. 微信小程序反馈功能
 2. 项目Issues
-3. 邮箱：your-email@example.com
+3. 邮箱：Lfq061218@163.com
+   
 
 ## 更新日志
 
