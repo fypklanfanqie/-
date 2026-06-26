@@ -49,3 +49,6 @@ build/
 # 微信小程序本地存储
 wx.getLocalStorage/
 wx.getStorageSync/
+
+# 数据处理输出（大文件）
+tools/output/
